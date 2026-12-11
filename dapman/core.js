@@ -16,7 +16,7 @@
       .filter((t) => t.length > 0 && !STOP.has(t));
   }
 
-  const MAXCHUNK = 220, MINCHUNK = 28, IDEAL = 70;
+  const MAXCHUNK = 180, MINCHUNK = 22, IDEAL = 40;
   const BOUND = /[.!?。？！\n]/g;
 
   /** 문서 → 문장 후보(원문 오프셋 유지). 한 문장이 기본, 너무 짧은 문장은 앞뒤와 합친다. */
