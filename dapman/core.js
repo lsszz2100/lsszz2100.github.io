@@ -165,13 +165,16 @@
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dapman//KO', 'CALSCALE:GREGORIAN'];
     items.filter((t) => t.full).forEach((t, i) => {
       const d = t.full.replace(/-/g, '');
+      const next = new Date(t.full + 'T00:00:00Z');
+      next.setUTCDate(next.getUTCDate() + 1);
+      const d2 = next.toISOString().slice(0, 10).replace(/-/g, '');
       const summary = t.text.replace(/[\\;,]/g, ' ').slice(0, 60);
       lines.push(
         'BEGIN:VEVENT',
         `UID:dapman-${now}-${i}@local`,
         `DTSTAMP:${now}`,
         `DTSTART;VALUE=DATE:${d}`,
-        `DTEND;VALUE=DATE:${d}`,
+        `DTEND;VALUE=DATE:${d2}`,
         `SUMMARY:${summary}`,
         'DESCRIPTION:답만에서 추출',
         'END:VEVENT'
