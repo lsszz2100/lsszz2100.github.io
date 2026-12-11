@@ -28,17 +28,17 @@
       while (i < n && /\s/.test(text[i])) i++;
       if (i >= n) break;
       let end = Math.min(n, i + MAXCHUNK);
-      if (end < n) {
-        const slice = text.slice(i, end);
-        // 슬라이스 안의 문장 경계 후보
-        const cuts = [];
-        BOUND.lastIndex = 0;
-        let m;
-        while ((m = BOUND.exec(slice))) cuts.push(m.index + 1);
-        const firstEnough = cuts.find((c) => c >= IDEAL);
-        if (firstEnough) end = i + firstEnough;          // 보통은 한 문장
-        else if (cuts.length) end = i + cuts[cuts.length - 1];
-      }
+      // 슬라이스 안의 문장 경계 후보로 자른다: 욕심내지 않고 '한 문장'씩
+      const slice = text.slice(i, end);
+      const cuts = [];
+      BOUND.lastIndex = 0;
+      let m;
+      while ((m = BOUND.exec(slice))) cuts.push(m.index + 1);
+      const firstEnough = cuts.find((c) => c >= IDEAL);
+      if (firstEnough) end = i + firstEnough;
+      else if (cuts.length) end = i + cuts[cuts.length - 1];
+      else if (end < n) end = i + MAXCHUNK;
+      if (end <= i) end = Math.min(n, i + 1);
       const raw = text.slice(i, end);
       const start = i + (raw.length - raw.trimStart().length);
       const trimmed = raw.trim();
