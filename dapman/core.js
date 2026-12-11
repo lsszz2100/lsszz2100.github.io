@@ -16,9 +16,10 @@
       .filter((t) => t.length > 0 && !STOP.has(t));
   }
 
-  const MAXCHUNK = 240, MINCHUNK = 45;
+  const MAXCHUNK = 220, MINCHUNK = 28, IDEAL = 70;
+  const BOUND = /[.!?。？！\n]/g;
 
-  /** 문서 → 문장 후보(원문 오프셋 유지, 너무 짧은 조각은 앞 문장과 병합) */
+  /** 문서 → 문장 후보(원문 오프셋 유지). 한 문장이 기본, 너무 짧은 문장은 앞뒤와 합친다. */
   function chunkText(text, docId) {
     const out = [];
     const n = text.length;
@@ -29,8 +30,14 @@
       let end = Math.min(n, i + MAXCHUNK);
       if (end < n) {
         const slice = text.slice(i, end);
-        const m = slice.match(/[\s\S]*[.!?。？！\n]/);
-        if (m && m[0].trim().length >= MINCHUNK * 0.6) end = i + m[0].length;
+        // 슬라이스 안의 문장 경계 후보
+        const cuts = [];
+        BOUND.lastIndex = 0;
+        let m;
+        while ((m = BOUND.exec(slice))) cuts.push(m.index + 1);
+        const firstEnough = cuts.find((c) => c >= IDEAL);
+        if (firstEnough) end = i + firstEnough;          // 보통은 한 문장
+        else if (cuts.length) end = i + cuts[cuts.length - 1];
       }
       const raw = text.slice(i, end);
       const start = i + (raw.length - raw.trimStart().length);
