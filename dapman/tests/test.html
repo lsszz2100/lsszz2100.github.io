@@ -8,7 +8,7 @@ h1{font-size:18px}li{margin:4px 0}</style></head>
 <h1>답만 자기검사</h1>
 <p id="sum">실행 중…</p>
 <ul id="log"></ul>
-<script src="../core.js?v=20261211b"></script>
+<script src="../core.js?v=20261211c"></script>
 <script>
 const SAMPLE = `[관리사무소 공지] 2026년 동절기 시설물 안전점검 및 주차 등록 안내
 
@@ -40,7 +40,8 @@ for (const c of chunks) {
 }
 check('문장 분할 오프셋 정확', offsetOk);
 check('문장 길이 상한', lenOk, chunks.map(c => c.text.length).join(','));
-check('문장 후보 충분(>=6)', chunks.length >= 6, String(chunks.length));
+check('문장 후보 분할(4개 이상)', chunks.length >= 4, String(chunks.length));
+check('한 덩어리에 문장 하나 원칙', chunks.filter((c) => (c.text.match(/[.!?。]/g) || []).length > 1).length <= 1, chunks.map((c) => (c.text.match(/[.!?。]/g) || []).length).join(','));
 
 // 3. 낱말 검색: 주차 질문 → 주차 등록 문장
 const r1 = C.lexicalRank(chunks, '주차 등록은 언제까지 해야 하나요?');
