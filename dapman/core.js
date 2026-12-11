@@ -102,13 +102,11 @@
   /** 문장 덩어리 안에서 질문에 가장 가까운 한 문장을 고른다(카드에 보여줄 문장).
       반환값은 원문 기준 위치(start/end)를 포함한다. */
   function bestSentence(chunkText, query, chunkStart) {
-    const spans = [];
-    const re = /[^.!?。？！\n]+[.!?。？！]?/g;
-    let m;
-    while ((m = re.exec(chunkText))) {
-      if (m[0].trim()) spans.push({ t: m[0].trim(), s: m.index, e: m.index + m[0].length });
+    const spans = splitSentences(chunkText, chunkStart);
+    if (spans.length <= 1) {
+      const t = chunkText.trim();
+      return { text: t, start: chunkStart, end: chunkStart + t.length };
     }
-    if (spans.length <= 1) return { text: chunkText.trim(), start: chunkStart, end: chunkStart + chunkText.length };
     const q = tokens(query).filter((w) => w.length >= 2);
     let best = spans[0], bestScore = -1;
     for (const sp of spans) {
@@ -127,7 +125,11 @@
     const re = /[^.!?。？！\n]+[.!?。？！]?/g;
     let m;
     while ((m = re.exec(text))) {
-      if (m[0].trim()) out.push({ t: m[0].trim(), s: base + m.index, e: base + m.index + m[0].length });
+      const t = m[0].trim();
+      if (!t) continue;
+      const lead = m[0].length - m[0].trimStart().length;
+      const s = base + m.index + lead;
+      out.push({ t, s, e: s + t.length });
     }
     return out;
   }

@@ -8,7 +8,7 @@ h1{font-size:18px}li{margin:4px 0}</style></head>
 <h1>답만 자기검사</h1>
 <p id="sum">실행 중…</p>
 <ul id="log"></ul>
-<script src="../core.js?v=20261211i"></script>
+<script src="../core.js?v=20261211j"></script>
 <script>
 const SAMPLE = `[관리사무소 공지] 2026년 동절기 시설물 안전점검 및 주차 등록 안내
 
@@ -82,7 +82,7 @@ check('코어는 DOM을 건드리지 않는다', typeof document.querySelector('
 // 11. 덩어리에서 질문에 맞는 한 문장 고르기
 const bs = C.bestSentence('스티커는 관리사무소에서 받으실 수 있습니다. 주차 등록은 입주 후 30일 이내에 신청해야 합니다.', '주차 등록은 언제까지?', 100);
 check('덩어리에서 답 문장만 고름', bs.text.startsWith('주차 등록은'), bs.text.slice(0, 30));
-check('고른 문장의 원문 위치 정확', bs.start === 100 + '스티커는 관리사무소에서 받으실 수 있습니다. '.length, String(bs.start));
+check('고른 문장의 원문 위치 정확', bs.start === 124 && bs.text === '주차 등록은 입주 후 30일 이내에 신청해야 합니다.', bs.start + ' / ' + bs.text);
 const bs1 = C.bestSentence('한 문장뿐입니다.', '아무 질문', 0);
 check('한 문장이면 그대로', bs1.text === '한 문장뿐입니다.');
 
