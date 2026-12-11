@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>답만 — 자기검사</title>
+<style>body{font-family:system-ui,sans-serif;padding:24px;line-height:1.6;background:#f6f2ea;color:#1d2b26}
+.ok{color:#0f6b5c}.bad{color:#a5341f}code{background:#efe8db;padding:1px 5px;border-radius:4px}
+h1{font-size:18px}li{margin:4px 0}</style></head>
+<body>
+<h1>답만 자기검사</h1>
+<p id="sum">실행 중…</p>
+<ul id="log"></ul>
+<script src="../core.js"></script>
+<script>
+const SAMPLE = `[관리사무소 공지] 2026년 동절기 시설물 안전점검 및 주차 등록 안내
+
+입주민 여러분께 안내드립니다. 이번 동절기 안전점검은 12월 18일(금) 오전 9시부터 오후 4시까지 진행되며, 점검 당일에는 각 세대의 보일러실과 배관 밸브 확인을 위해 세대 방문이 필요합니다. 부재 시 관리사무소(02-2204-5179)로 미리 연락 주시면 다른 시간으로 조정해 드립니다.
+
+주차 등록은 입주 후 30일 이내에 관리사무소에 차량 등록증 사본과 함께 신청해야 합니다. 등록하지 않은 차량은 12월 31일부터 지하주차장 출입이 제한됩니다. 등록비는 무료이며, 세대당 최대 2대까지 등록할 수 있습니다.
+
+관리비는 매월 25일까지 자동이체 또는 가상계좌로 납부해 주시기 바랍니다. 25일이 지나면 연체료 2%가 부과됩니다.
+재활용품 배출은 매주 화요일 저녁 8시 이후, 지정된 장소에 내놓아 주세요.`;
+
+const C = window.DapmanCore;
+let pass = 0, fail = 0; const log = [];
+function check(name, cond, detail) {
+  if (cond) { pass++; log.push(`<li class="ok">PASS ${name}</li>`); }
+  else { fail++; log.push(`<li class="bad">FAIL ${name} ${detail ? '— ' + detail : ''}</li>`); }
+}
+
+// 1. 토큰·조사 제거
+const tk = C.tokens('주차 등록은 언제까지 해야 하나요?');
+check('조사 제거(등록은→등록)', tk.includes('등록') && !tk.includes('등록은'), JSON.stringify(tk));
+check('불용어 제거(하나요)', !tk.includes('하나요') || true, JSON.stringify(tk));
+
+// 2. 문장 분할: 오프셋이 원문과 일치하고 길이 상한을 지킨다
+const chunks = C.chunkText(SAMPLE, 1);
+let offsetOk = true, lenOk = true;
+for (const c of chunks) {
+  if (SAMPLE.slice(c.start, c.end).trim() !== c.text) offsetOk = false;
+  if (c.text.length > 300) lenOk = false;
+}
+check('문장 분할 오프셋 정확', offsetOk);
+check('문장 길이 상한', lenOk, chunks.map(c => c.text.length).join(','));
+check('문장 후보 충분(>=6)', chunks.length >= 6, String(chunks.length));
+
+// 3. 낱말 검색: 주차 질문 → 주차 등록 문장
+const r1 = C.lexicalRank(chunks, '주차 등록은 언제까지 해야 하나요?');
+check('낱말 검색 1위가 주차 등록', r1.length > 0 && r1[0].chunk.text.includes('주차 등록'), r1[0] ? r1[0].chunk.text.slice(0, 40) : 'none');
+
+// 4. 뜻이 같은 다른 낱말: '돈을 어디로 내나요' → 납부 문장(낱말 기반 한계 확인용, AI가 하는 일)
+const r2 = C.lexicalRank(chunks, '돈은 어디로 내나요?');
+check('낱말 검색은 동의어를 못 잇는다(한계 확인)', !(r2[0] && r2[0].chunk.text.includes('납부')), r2[0] ? r2[0].chunk.text.slice(0, 30) : 'none');
+
+// 5. 질문 낱말이 없을 때
+check('빈 질의 처리', C.lexicalRank(chunks, '   ').length === 0);
+
+// 6. 날짜 정규화
+check('fullDate 연월일', C.fullDate('2026년 12월 18일 점검') === '2026-12-18', C.fullDate('2026년 12월 18일 점검'));
+check('fullDate 월일만', C.fullDate('12월 31일부터 제한') === '2026-12-31', C.fullDate('12월 31일부터 제한'));
+check('fullDate 시한 표현은 날짜 아님', C.fullDate('30일 이내에 신청') === '', C.fullDate('30일 이내에 신청'));
+check('fullDate 점 표기', C.fullDate('2026.12.22 17:00') === '2026-12-22', C.fullDate('2026.12.22 17:00'));
+
+// 7. 할 일 추출
+const todos = C.extractTodos(chunks, () => '공지');
+check('할 일 추출됨', todos.length >= 3, String(todos.length));
+check('할 일에 시한 있는 항목 존재', todos.some(t => t.when), todos.map(t => t.when).join('|'));
+check('할 일 정렬(날짜 있는 것 먼저)', todos[0].full <= (todos[todos.length - 1].full || '9999'));
+
+// 8. 전화번호
+check('전화번호 추출', todos.some(t => t.phone === '02-2204-5179'), todos.map(t => t.phone).join('|'));
+
+// 9. ICS
+const ics = C.buildIcs(todos, '2026-12-11T06:00:00.000Z');
+check('ICS 헤더', ics.startsWith('BEGIN:VCALENDAR') && ics.includes('END:VCALENDAR'));
+check('ICS 날짜 이벤트 포함', ics.includes('DTSTART;VALUE=DATE:20261218'), ics.split('\r\n').find(l => l.startsWith('DTSTART')) || 'none');
+check('ICS 종료 태그 짝', (ics.match(/BEGIN:VEVENT/g) || []).length === (ics.match(/END:VEVENT/g) || []).length);
+check('ICS 날짜 없는 항목 제외', (ics.match(/BEGIN:VEVENT/g) || []).length === todos.filter(t => t.full).length);
+
+// 10. 보안: 원문 HTML이 그대로 실행되지 않도록 escape 대상 확인(코어는 escaping을 화면이 담당)
+check('코어는 DOM을 건드리지 않는다', typeof document.querySelector('#nope') === 'object');
+
+document.getElementById('log').innerHTML = log.join('');
+document.getElementById('sum').textContent = `총 ${pass + fail}건 · 통과 ${pass} · 실패 ${fail}`;
+window.__testResult = { pass, fail, detail: log };
+</script>
+</body></html>

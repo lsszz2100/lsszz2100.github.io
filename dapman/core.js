@@ -1,0 +1,142 @@
+/* 답만 core — 화면과 무관한 순수 로직. tests/test.html에서 그대로 검사한다. */
+(function (root) {
+  'use strict';
+
+  const STOP = new Set(('이 그 저 것 수 등 및 또는 그러나 하지만 그래서 왜냐하면 있다 없다 하다 되다 이다 에서 에게 으로 로써 부터 까지 보다 처럼 만큼 이나 도 만 의 가 은 는 을 를 와 과 께 란 이란 라고 하고 하는 합니다 입니다 습니다 그것 무엇 어디 언제 누가 어떻게 어떤 무슨 좀 잘 더 안 못 다').split(/\s+/));
+
+  const JOSA = /(은|는|이|가|을|를|의|에|에서|에게|으로|로|와|과|도|만|께|부터|까지|보다|처럼|이다|입니다)$/u;
+
+  /** 질의·문장을 비교 가능한 낱말로 */
+  function tokens(str) {
+    return (str || '')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .split(/\s+/)
+      .map((t) => t.replace(JOSA, ''))
+      .filter((t) => t.length > 0 && !STOP.has(t));
+  }
+
+  const MAXCHUNK = 240, MINCHUNK = 45;
+
+  /** 문서 → 문장 후보(원문 오프셋 유지, 너무 짧은 조각은 앞 문장과 병합) */
+  function chunkText(text, docId) {
+    const out = [];
+    const n = text.length;
+    let i = 0;
+    while (i < n) {
+      while (i < n && /\s/.test(text[i])) i++;
+      if (i >= n) break;
+      let end = Math.min(n, i + MAXCHUNK);
+      if (end < n) {
+        const slice = text.slice(i, end);
+        const m = slice.match(/[\s\S]*[.!?。？！\n]/);
+        if (m && m[0].trim().length >= MINCHUNK * 0.6) end = i + m[0].length;
+      }
+      const raw = text.slice(i, end);
+      const start = i + (raw.length - raw.trimStart().length);
+      const trimmed = raw.trim();
+      if (trimmed) out.push({ text: trimmed, start, end: start + trimmed.length, docId });
+      i = end;
+    }
+    const merged = [];
+    for (const c of out) {
+      const prev = merged[merged.length - 1];
+      if (prev && prev.docId === c.docId && c.text.length < MINCHUNK && prev.text.length + c.text.length <= MAXCHUNK) {
+        prev.text = prev.text + ' ' + c.text;
+        prev.end = c.end;
+      } else merged.push({ ...c });
+    }
+    return merged;
+  }
+
+  /** 낱말 기반 순위 (모델 준비 전·실패 시). IDF 가중 + 접두 일치 완화 */
+  function lexicalRank(chunks, query) {
+    const q = tokens(query);
+    if (!q.length) return [];
+    const N = chunks.length;
+    const df = new Map();
+    const sets = chunks.map((c) => {
+      const s = new Set(tokens(c.text));
+      for (const t of s) df.set(t, (df.get(t) || 0) + 1);
+      return s;
+    });
+    const scored = [];
+    chunks.forEach((c, i) => {
+      let s = 0;
+      for (const t of q) {
+        const idf = Math.log((N + 1) / ((df.get(t) || 0) + 1)) + 1;
+        for (const ct of sets[i]) {
+          if (ct === t) { s += idf; break; }
+          if (t.length >= 2 && (ct.startsWith(t) || t.startsWith(ct))) { s += 0.55 * idf; break; }
+        }
+      }
+      if (s > 0) scored.push({ chunk: c, score: s });
+    });
+    scored.sort((a, b) => b.score - a.score);
+    const max = scored[0] ? scored[0].score : 1;
+    return scored.map((r) => ({ ...r, norm: r.score / max }));
+  }
+
+  const DATE_RE = /(20\d{2}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]\s*\d{1,2}\s*일?|\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\s*\/\s*\d{1,2}|\d{1,2}\s*일\s*(?:이내|까지|전|후)|매월\s*\d{1,2}\s*일|매주\s*[월화수목금토일]요일|금주|차주|익월)/;
+  const ACT_RE = /(신청|제출|납부|등록|접수|동의|작성|방문|점검|보내|연락|문의|반드시|필수|기한|마감|까지)/;
+  const PHONE_RE = /(0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4})/;
+
+  /** 문장에서 연·월·일이 모두 있는 날짜를 YYYY-MM-DD로. 연도가 없으면 baseYear. */
+  function fullDate(text, baseYear) {
+    baseYear = baseYear || 2026;
+    let m = text.match(/(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/);
+    if (m) return `${m[1]}-${p2(m[2])}-${p2(m[3])}`;
+    m = text.match(/(?:^|[^\d])(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if (m) return `${baseYear}-${p2(m[1])}-${p2(m[2])}`;
+    return '';
+  }
+  const p2 = (v) => String(v).padStart(2, '0');
+
+  /** 문서들에서 '시한이 있는 요구 문장'을 뽑아 정렬 */
+  function extractTodos(chunks, nameOf) {
+    const seen = new Set();
+    const items = [];
+    for (const c of chunks) {
+      if (!ACT_RE.test(c.text)) continue;
+      const m = c.text.match(DATE_RE);
+      const when = m ? m[0].replace(/\s+/g, ' ').trim() : '';
+      const key = (when + c.text).slice(0, 60);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const phone = c.text.match(PHONE_RE);
+      items.push({
+        when,
+        text: c.text,
+        doc: nameOf ? nameOf(c.docId) : '',
+        phone: phone ? phone[1] : '',
+        full: fullDate(c.text),
+      });
+    }
+    items.sort((a, b) => (a.full || '9999').localeCompare(b.full || '9999'));
+    return items.slice(0, 12);
+  }
+
+  /** 일정 파일(.ics) 문자열 */
+  function buildIcs(items, stampIso) {
+    const now = (stampIso || new Date().toISOString()).replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dapman//KO', 'CALSCALE:GREGORIAN'];
+    items.filter((t) => t.full).forEach((t, i) => {
+      const d = t.full.replace(/-/g, '');
+      const summary = t.text.replace(/[\\;,]/g, ' ').slice(0, 60);
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:dapman-${now}-${i}@local`,
+        `DTSTAMP:${now}`,
+        `DTSTART;VALUE=DATE:${d}`,
+        `DTEND;VALUE=DATE:${d}`,
+        `SUMMARY:${summary}`,
+        'DESCRIPTION:답만에서 추출',
+        'END:VEVENT'
+      );
+    });
+    lines.push('END:VCALENDAR');
+    return lines.join('\r\n');
+  }
+
+  root.DapmanCore = { tokens, chunkText, lexicalRank, extractTodos, fullDate, buildIcs, STOP };
+})(window);

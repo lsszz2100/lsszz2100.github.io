@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>답만 — 긴 글에서 답이 되는 문장만</title>
+<meta name="description" content="관리비 고지서, 학부모 안내문, 약관, 회의록. 붙여넣고 물어보면 답이 되는 문장만 찾아 줍니다. AI가 내 브라우저 안에서 돌아 문서가 밖으로 나가지 않습니다.">
+<meta property="og:title" content="답만 — 긴 글에서 답이 되는 문장만">
+<meta property="og:description" content="설치 없이, 키 없이, 문서를 올리지 않고. 브라우저 안에서 도는 AI로 답이 되는 문장을 찾습니다.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b26'/%3E%3Cpath d='M18 22h28v6H18zm0 12h20v6H18z' fill='%23f6f2ea'/%3E%3Cpath d='M22 47l8-7 8 7' stroke='%234fd0a8' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#ask">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="26" height="26"><rect width="64" height="64" rx="14" fill="currentColor"/><path d="M18 22h28v6H18zm0 12h20v6H18z" fill="#f6f2ea"/><path d="M22 47l8-7 8 7" stroke="#4fd0a8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <h1>답만</h1>
+        <p>긴 글에서 답이 되는 문장만</p>
+      </div>
+    </div>
+    <div id="aiStatus" class="pill" role="status" aria-live="polite">
+      <span class="dot"></span><span id="aiStatusText">빠른 검색으로 시작합니다</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h2>다 읽지 않아도 됩니다.<br>물어보면, 답이 되는 문장만 남깁니다.</h2>
+    <p class="lede">
+      관리비 고지서, 가정통신문, 보험 약관, 회의록, 장문의 공지. 보통은 처음부터 끝까지 읽고
+      <em>“그래서 내가 뭘 해야 하지?”</em>를 다시 찾습니다. 여기에 붙여넣고 한 줄만 물어보세요.
+      AI가 문장을 이해해서 답이 될 문장을 골라 옵니다.
+    </p>
+    <ul class="facts">
+      <li><strong>문서는 전송되지 않습니다</strong> 서버에 올리지 않고, 이 브라우저 안에서만 계산합니다.</li>
+      <li><strong>가입·설치·키가 없습니다</strong> 주소만 열면 바로 동작합니다.</li>
+      <li><strong>지어내지 않습니다</strong> 원문 문장을 그대로 보여주고, 출처 위치를 표시합니다.</li>
+    </ul>
+  </section>
+
+  <!-- 1. 문서 -->
+  <section class="step" id="doc">
+    <div class="step-head">
+      <span class="num">1</span>
+      <h3>문서를 넣습니다</h3>
+      <span class="hint" id="docMeta">아직 없음</span>
+    </div>
+
+    <div class="drop" id="drop">
+      <label class="btn primary" for="file">파일에서 가져오기
+        <input id="file" type="file" accept=".txt,.md,.csv,.log,text/plain" multiple hidden>
+      </label>
+      <button class="btn" id="sample" type="button">예시 문서 넣기</button>
+      <button class="btn ghost" id="clearDocs" type="button">모두 지우기</button>
+      <p class="drop-note">txt · md 파일, 또는 아래 칸에 그대로 붙여넣기. 여러 개를 넣으면 문서별로 구분해 찾습니다.</p>
+    </div>
+
+    <div class="paste">
+      <textarea id="paste" rows="4" placeholder="여기에 붙여넣으세요. (예: 관리사무소 공지, 학부모 안내문, 약관 일부)"></textarea>
+      <div class="paste-row">
+        <input id="pasteName" type="text" placeholder="문서 이름 (비우면 '붙여넣은 문서 1')" aria-label="문서 이름">
+        <button class="btn" id="addPaste" type="button">문서로 추가</button>
+      </div>
+    </div>
+
+    <ul class="doclist" id="doclist"></ul>
+  </section>
+
+  <!-- 2. 질문 -->
+  <section class="step" id="ask">
+    <div class="step-head">
+      <span class="num">2</span>
+      <h3>한 줄로 묻습니다</h3>
+    </div>
+    <form class="askbar" id="askForm">
+      <label class="sr" for="q">질문</label>
+      <input id="q" type="text" autocomplete="off" placeholder="예: 주차 등록은 언제까지 해야 하나요?">
+      <button class="btn primary" type="submit">찾기</button>
+    </form>
+    <div class="chips" id="chips" aria-label="예시 질문">
+      <button type="button" class="chip" data-q="주차 등록은 언제까지 해야 하나요?">주차 등록은 언제까지?</button>
+      <button type="button" class="chip" data-q="돈은 얼마를 어디로 내나요?">얼마를 어디로 내나?</button>
+      <button type="button" class="chip" data-q="문의는 어디로 하면 되나요?">문의처는?</button>
+      <button type="button" class="chip" data-q="내가 꼭 해야 하는 일이 뭐야?">내가 할 일은?</button>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section class="step" id="result" aria-live="polite">
+    <div class="step-head">
+      <span class="num">3</span>
+      <h3>답이 되는 문장</h3>
+      <span class="hint" id="resultMeta"></span>
+    </div>
+    <div id="answer" class="answer empty">
+      <p>문서를 넣고 질문을 하면, 답이 되는 문장이 여기에 나옵니다.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="todoPanel" hidden>
+    <div class="panel-head">
+      <h3>이 문서에서 해야 할 일</h3>
+      <div class="panel-actions">
+        <button class="btn small" id="icsBtn" type="button" hidden>일정 파일(.ics) 받기</button>
+        <button class="btn small ghost" id="todoClose" type="button">닫기</button>
+      </div>
+    </div>
+    <ul id="todoList" class="todos"></ul>
+  </section>
+
+  <section class="how">
+    <h3>어떻게 도는가</h3>
+    <ol>
+      <li><strong>문장으로 자릅니다.</strong> 문서를 문단·문장 단위로 나눠 후보를 만듭니다. 원문 위치를 함께 기억합니다.</li>
+      <li><strong>AI가 뜻을 숫자로 바꿉니다.</strong> 다국어 문장 임베딩 모델(E5)이 질문과 문장을 각각 벡터로 만들고, 뜻이 가까운 순서로 정렬합니다. 낱말이 똑같지 않아도 “납부”와 “내다”를 이어 봅니다.</li>
+      <li><strong>원문 그대로 돌려줍니다.</strong> 요약하거나 새 문장을 만들지 않습니다. 그래서 없는 내용이 생기지 않고, 클릭하면 원문 위치로 갑니다.</li>
+    </ol>
+    <p class="how-note">
+      모델(약 135MB)은 처음 한 번만 내려받아 브라우저에 캐시되고, 그 뒤로는 인터넷 없이도 동작합니다.
+      내려받는 동안에도 낱말 기반 빠른 검색으로 바로 쓸 수 있습니다.
+      계산은 <code>transformers.js</code>와 WebAssembly로 이 기기에서 수행되며, 문서 내용은 어디로도 전송되지 않습니다.
+    </p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>답만</strong> · 2026 AI학과 공모전 「일상의 편리를 위한 AI서비스개발」 출품작</p>
+    <p class="fine">문서는 서버로 전송되지 않습니다. 모든 계산은 방문자의 브라우저 안에서 이루어집니다. 입력한 내용은 저장되지 않으며, 창을 닫으면 사라집니다.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
