@@ -107,8 +107,11 @@
       if (state.lastQuery) run(state.lastQuery);
     } catch (e) {
       state.aiState = 'failed';
+      state.lastError = (e && (e.message || String(e))) || 'unknown';
       setStatus('fallback', '빠른 검색 모드 · AI 모델을 받지 못했습니다');
+      el.status.title = state.lastError;
       console.warn('[답만] 모델 로드 실패 → 낱말 기반 검색으로 계속합니다.', e);
+      if (window.__dapman) window.__dapman.lastError = state.lastError;
     }
   }
 
