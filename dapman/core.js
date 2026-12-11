@@ -115,7 +115,7 @@
       sc += sp.t.length * 0.002;           // 동점이면 긴 문장
       if (sc > bestScore) { bestScore = sc; best = sp; }
     }
-    return { text: best.t, start: chunkStart + best.s, end: chunkStart + best.e };
+    return { text: best.t, start: best.s, end: best.e };
   }
 
   /** 문장 후보를 문장 단위로 다시 나눈다(원문 위치 포함) */
