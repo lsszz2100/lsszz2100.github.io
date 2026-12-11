@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>답만 — 발표자료</title>
+<style>
+  @page { size: 297mm 167mm; margin: 0; }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#1d2b26;
+       font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .s{width:297mm;height:167mm;padding:14mm 16mm;position:relative;break-after:page;overflow:hidden;background:#f6f2ea}
+  .s:last-child{break-after:auto}
+  .s.dark{background:#1d2b26;color:#f6f2ea}
+  .k{font-size:8.6pt;letter-spacing:.14em;color:#0f6b5c;font-weight:700;margin-bottom:6px}
+  .dark .k{color:#4fd0a8}
+  h1{font-size:40pt;margin:0;letter-spacing:-.03em;line-height:1.1}
+  h2{font-size:24pt;margin:0 0 4mm;letter-spacing:-.03em;line-height:1.25}
+  h3{font-size:12.5pt;margin:0 0 1.5mm}
+  p{margin:0 0 3mm;font-size:11.5pt;line-height:1.6;color:#33443d}
+  .dark p{color:#dfe7e2}
+  .sub{font-size:14pt;color:#4a5a54;margin-top:5mm}
+  .page{position:absolute;right:12mm;bottom:8mm;font-size:8.5pt;color:#7b8a84}
+  .dark .page{color:#8ba09a}
+  .cols{display:flex;gap:8mm}
+  .col{flex:1}
+  .card{background:#fff;border:1px solid #e2d9c9;border-radius:10px;padding:6mm}
+  .dark .card{background:#25342e;border-color:#3a4c45}
+  .num{font-size:9pt;font-weight:700;color:#0f6b5c;letter-spacing:.1em}
+  .dark .num{color:#4fd0a8}
+  ul{margin:1mm 0 0;padding-left:5mm;font-size:11pt;line-height:1.65;color:#33443d}
+  .dark ul{color:#dfe7e2}
+  li{margin-bottom:1.6mm}
+  b{color:#1d2b26}
+  .dark b{color:#fff}
+  .shot{width:100%;border:1px solid #d8cdb9;border-radius:8px;display:block}
+  .cap{font-size:8.8pt;color:#6c7a74;margin-top:2mm}
+  .pipe{display:flex;align-items:stretch;gap:3mm;margin-top:4mm}
+  .pipe .b{flex:1;background:#fff;border:1px solid #e2d9c9;border-radius:8px;padding:4mm;font-size:10pt;line-height:1.5}
+  .pipe .ar{align-self:center;font-size:14pt;color:#0f6b5c}
+  table{width:100%;border-collapse:collapse;font-size:10.5pt}
+  th,td{border-bottom:1px solid #ddd3c1;padding:3mm 4mm;text-align:left;vertical-align:top}
+  th{width:26%;font-weight:700;color:#1d2b26}
+  .dark th{color:#fff;border-color:#3a4c45}
+  .dark td{border-color:#3a4c45;color:#e6ece8}
+  .quote{font-size:13pt;line-height:1.6;border-left:3px solid #0f6b5c;padding-left:5mm;color:#283832}
+  .dark .quote{border-color:#4fd0a8;color:#f0f5f2}
+  .big{font-size:17pt;line-height:1.45;letter-spacing:-.02em}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s dark">
+  <div class="k">2026 AI학과 공모전 · 일상의 편리를 위한 AI서비스개발</div>
+  <h1 style="margin-top:26mm">답만</h1>
+  <p class="sub" style="color:#cfe0d8">긴 글에서 답이 되는 문장만</p>
+  <p style="margin-top:12mm;max-width:150mm;color:#dfe7e2">
+    관리비 고지서, 가정통신문, 약관, 회의록.<br>
+    붙여넣고 한 줄로 물으면, 답이 되는 문장을 원문 그대로 찾아 줍니다.<br>
+    문서는 어디로도 전송되지 않습니다.
+  </p>
+  <div style="position:absolute;left:16mm;bottom:14mm;font-size:10pt;color:#9fb3ac">
+    개인 참가 · 이상선 · lsszz2100.github.io/dapman
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="k">문제</div>
+  <h2>읽었는데, 남지 않습니다</h2>
+  <div class="cols" style="margin-top:6mm">
+    <div class="col card">
+      <div class="num">01</div>
+      <h3>관리사무소 공지</h3>
+      <p style="font-size:10.5pt">엘리베이터에 붙은 공지 세 장. 알고 싶은 건 “주차 등록, 언제까지” 한 줄입니다.</p>
+    </div>
+    <div class="col card">
+      <div class="num">02</div>
+      <h3>가정통신문</h3>
+      <p style="font-size:10.5pt">네 장을 읽고 나서도 남는 질문은 하나. “그래서 준비물이 뭐지?”</p>
+    </div>
+    <div class="col card">
+      <div class="num">03</div>
+      <h3>약관·계약서</h3>
+      <p style="font-size:10.5pt">해지 위약금을 확인하려고 다시 처음부터. 그 사이 조건이 바뀌어 있습니다.</p>
+    </div>
+  </div>
+  <p class="big" style="margin-top:9mm">다시 읽는 이유는 게으름이 아니라, <b>찾는 비용</b>입니다.</p>
+  <div class="page">2</div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="k">기존 도구의 한계</div>
+  <h2>지금 쓰는 세 가지 방법, 셋 다 아쉽습니다</h2>
+  <table style="margin-top:6mm">
+    <tr><th>눈으로 다시 읽기</th><td>시간이 들고, 놓치면 처음부터. 문서가 여러 개면 더 어렵습니다.</td></tr>
+    <tr><th>Ctrl + F</th><td><b>정확히 같은 낱말</b>만 찾습니다. “돈 내는 날”로는 “납부”를 찾지 못합니다.</td></tr>
+    <tr><th>챗봇에 붙여넣기</th><td>문서가 <b>남의 서버로</b> 갑니다. 그리고 원문에 없는 말을 그럴듯하게 만들 수 있습니다.</td></tr>
+  </table>
+  <div class="quote" style="margin-top:8mm">
+    필요한 것은 셋입니다. <b>뜻으로 찾고</b>, <b>원문 그대로 받고</b>, <b>어디에도 보내지 않는</b> 도구.
+  </div>
+  <div class="page">3</div>
+</section>
+
+<!-- 4 -->
+<section class="s dark">
+  <div class="k">해결</div>
+  <h2>답만 — 세 번의 동작</h2>
+  <div class="pipe">
+    <div class="b"><b>1. 넣는다</b><br>공지·약관·회의록을 붙여넣거나 파일로 넣습니다. 여러 개도 됩니다.</div>
+    <div class="ar">→</div>
+    <div class="b"><b>2. 묻는다</b><br>“주차 등록은 언제까지 해야 하나요?” 한 줄이면 충분합니다.</div>
+    <div class="ar">→</div>
+    <div class="b"><b>3. 받는다</b><br>답이 되는 문장과 출처. 누르면 원문 위치로 갑니다.</div>
+  </div>
+  <div class="cols" style="margin-top:8mm">
+    <div class="col"><div class="num">약속 1</div><p><b>뜻으로 찾습니다.</b> 낱말이 달라도(“납부” ↔ “내다”) 뜻이 가까우면 찾습니다.</p></div>
+    <div class="col"><div class="num">약속 2</div><p><b>지어내지 않습니다.</b> 생성하지 않고 원문 문장만 고릅니다.</p></div>
+    <div class="col"><div class="num">약속 3</div><p><b>기기 안에서 끝납니다.</b> 문서는 서버로 가지 않습니다.</p></div>
+  </div>
+  <div class="page">4</div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="k">실행 화면</div>
+  <h2>실제로 이렇게 동작합니다</h2>
+  <div class="cols" style="margin-top:5mm">
+    <div class="col">
+      <!-- SHOT_A -->
+      <p class="cap">질문 한 줄 → 답이 되는 문장, 뜻이 가까운 정도, 출처 위치</p>
+    </div>
+    <div class="col">
+      <!-- SHOT_B -->
+      <p class="cap">시한이 붙은 문장만 모아 할 일 목록으로, 일정 파일(.ics)까지</p>
+    </div>
+  </div>
+  <div class="page">5</div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="k">기술</div>
+  <h2>어떻게 “뜻으로” 찾는가</h2>
+  <div class="pipe">
+    <div class="b"><b>문장 분할</b><br>문장 단위 후보 생성<br>원문 시작·끝 위치 보관</div>
+    <div class="ar">→</div>
+    <div class="b"><b>임베딩</b><br>E5 모델이 질문·문장을<br>384차원 벡터로</div>
+    <div class="ar">→</div>
+    <div class="b"><b>유사도</b><br>코사인 유사도로 정렬<br>상위 3문장</div>
+    <div class="ar">→</div>
+    <div class="b"><b>판정·표시</b><br>0.70 미만은 “답 없음”<br>원문 위치에 하이라이트</div>
+  </div>
+  <div class="cols" style="margin-top:8mm">
+    <div class="col">
+      <h3>모델</h3>
+      <p style="font-size:10.5pt"><code>multilingual-e5-small</code> · 384차원 · int8 양자화 · 약 135MB(브라우저 캐시)<br>
+      한국어를 포함한 다국어 문장 임베딩 모델. 질문과 문장을 같은 공간에 놓고 거리를 잽니다.</p>
+    </div>
+    <div class="col">
+      <h3>실행</h3>
+      <p style="font-size:10.5pt"><code>transformers.js</code> + ONNX Runtime Web(WebAssembly)<br>
+      서버 없이 방문자의 브라우저에서 추론합니다. 백엔드도, API 키도, 비용도 없습니다.</p>
+    </div>
+  </div>
+  <div class="page">6</div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="k">설계 판단</div>
+  <h2>왜 서버가 아니라 브라우저인가 — 대가까지 적었습니다</h2>
+  <table style="margin-top:5mm">
+    <tr><th>개인정보</th><td>관리비·약관·가정통신문은 민감한 생활 문서입니다. 서버가 없으면 유출될 문서도 없습니다.</td></tr>
+    <tr><th>유지 비용</th><td>API 호출료·서버비 0원. 개인이 만든 서비스가 오래 살아남는 조건입니다.</td></tr>
+    <tr><th>오프라인</th><td>한 번 받으면 인터넷이 끊겨도 동작합니다.</td></tr>
+    <tr><th style="color:#8a4b12">대가</th><td>첫 방문에 모델 135MB를 받습니다. 그래서 <b>받는 동안에도 낱말 검색으로 먼저 답하고</b>, 준비되면 자동으로 AI 결과로 바꿉니다. 내려받기가 실패하면 낱말 검색으로 계속 동작합니다. <b>점진적 향상</b>입니다.</td></tr>
+  </table>
+  <div class="page">7</div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="k">검증</div>
+  <h2>만들고, 부수고, 다시 세웠습니다</h2>
+  <div class="cols" style="margin-top:5mm">
+    <div class="col">
+      <div class="card">
+        <div class="num">자체 점검 22건 통과</div>
+        <p style="font-size:10.5pt">문장 분할의 원문 오프셋 일치, 조사 제거, IDF 가중, 날짜 정규화(“12월 18일”→2026-12-18), 시한과 연락처 추출, .ics 형식까지 브라우저에서 자기검사합니다. 검사 페이지도 공개되어 있습니다.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="num">찾은 결함</div>
+        <p style="font-size:10.5pt">처음 구현은 문서 끝부분을 통째로 한 덩어리로 만들어 결과가 문단째 나왔습니다. 문장 경계를 다시 잡아 한 문장씩 돌려주도록 고쳤고, 그 규칙을 검사 항목으로 고정했습니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:5mm">
+    <div class="num">틀린 답을 줄이는 장치</div>
+    <p style="font-size:10.5pt">
+      임계값(0.70) 미만은 결과를 비우고 “답이 없다”고 말합니다. 모든 카드에 출처 위치와 앞뒤 문맥을 붙여, 사용자가 원문에서 직접 확인할 수 있게 했습니다.
+      생성 모델을 쓰지 않은 것도 같은 이유입니다. 생활 문서에서는 <b>그럴듯한 오답</b>이 없는 답보다 위험합니다.
+    </p>
+  </div>
+  <div class="page">8</div>
+</section>
+
+<!-- 9 -->
+<section class="s dark">
+  <div class="k">다음 단계</div>
+  <h2>같은 원칙으로 넓힙니다</h2>
+  <ul style="margin-top:5mm">
+    <li><b>사진·스캔 문서</b> — OCR을 붙여 종이 고지서도 그대로 넣을 수 있게</li>
+    <li><b>한국어 특화 임베딩</b> — 교체 가능한 구조로 두고, 더 나은 모델이 나오면 갈아끼우기</li>
+    <li><b>가족 공유</b> — 문서 없이 질문과 답 문장만 주고받는 링크</li>
+    <li><b>묶음 질문</b> — 여러 문서를 가로질러 “이번 주에 내가 할 일” 한 번에 뽑기</li>
+  </ul>
+  <div class="quote" style="margin-top:10mm;font-size:14pt">
+    AI는 답을 지어내는 데 쓰는 것이 아니라,<br>내 문서 안에서 답을 찾는 데 쓰는 편이 낫습니다.
+  </div>
+  <div style="position:absolute;left:16mm;bottom:12mm;font-size:10pt;color:#9fb3ac">
+    답만 · https://lsszz2100.github.io/dapman/
+  </div>
+  <div class="page">9</div>
+</section>
+
+</body>
+</html>

@@ -99,6 +99,27 @@
   }
   const p2 = (v) => String(v).padStart(2, '0');
 
+  /** 문장 덩어리 안에서 질문에 가장 가까운 한 문장을 고른다(카드에 보여줄 문장).
+      반환값은 원문 기준 위치(start/end)를 포함한다. */
+  function bestSentence(chunkText, query, chunkStart) {
+    const spans = [];
+    const re = /[^.!?。？！\n]+[.!?。？！]?/g;
+    let m;
+    while ((m = re.exec(chunkText))) {
+      if (m[0].trim()) spans.push({ t: m[0].trim(), s: m.index, e: m.index + m[0].length });
+    }
+    if (spans.length <= 1) return { text: chunkText.trim(), start: chunkStart, end: chunkStart + chunkText.length };
+    const q = tokens(query).filter((w) => w.length >= 2);
+    let best = spans[0], bestScore = -1;
+    for (const sp of spans) {
+      let sc = 0;
+      for (const w of q) if (sp.t.includes(w)) sc += w.length;
+      sc += sp.t.length * 0.002;           // 동점이면 긴 문장
+      if (sc > bestScore) { bestScore = sc; best = sp; }
+    }
+    return { text: best.t, start: chunkStart + best.s, end: chunkStart + best.e };
+  }
+
   /** 문서들에서 '시한이 있는 요구 문장'을 뽑아 정렬 */
   function extractTodos(chunks, nameOf) {
     const seen = new Set();
@@ -145,5 +166,5 @@
     return lines.join('\r\n');
   }
 
-  root.DapmanCore = { tokens, chunkText, lexicalRank, extractTodos, fullDate, buildIcs, STOP };
+  root.DapmanCore = { tokens, chunkText, lexicalRank, bestSentence, extractTodos, fullDate, buildIcs, STOP };
 })(window);

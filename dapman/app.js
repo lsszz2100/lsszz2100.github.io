@@ -221,12 +221,14 @@
       const card = document.createElement('article');
       card.className = 'card' + (i === 0 ? ' top' : '');
       const pct = used === 'ai' ? Math.round(Math.max(0, Math.min(1, r.score)) * 100) : Math.round(r.norm * 100);
+      const bs = C.bestSentence(r.chunk.text, query, r.chunk.start);
+      const shown = { start: bs.start, end: bs.end, docId: r.chunk.docId };
       card.innerHTML = `
         <p class="q">${esc(query)}</p>
-        <p class="sent">${highlightQuery(r.chunk.text, query)}</p>
+        <p class="sent">${highlightQuery(bs.text, query)}</p>
         <div class="meta">
           <span class="score">${used === 'ai' ? '뜻이 가까운 정도' : '낱말 일치'} ${pct}%</span>
-          <span class="src">${esc(docName(r.chunk.docId))} · ${r.chunk.start + 1}번째 글자</span>
+          <span class="src">${esc(docName(r.chunk.docId))} · ${bs.start + 1}번째 글자</span>
           <span class="acts">
             <button class="linkish" type="button" data-act="copy">문장 복사</button>
             <button class="linkish" type="button" data-act="more">앞뒤 문맥</button>
@@ -235,13 +237,13 @@
       const ex = document.createElement('p');
       ex.className = 'excerpt';
       ex.hidden = true;
-      ex.innerHTML = excerptFor(r.chunk);
+      ex.innerHTML = excerptFor(shown);
       card.appendChild(ex);
       card.addEventListener('click', (ev) => {
         const act = ev.target.closest('[data-act]');
         if (!act) return;
         if (act.dataset.act === 'copy') {
-          navigator.clipboard.writeText(r.chunk.text).then(() => {
+          navigator.clipboard.writeText(bs.text).then(() => {
             act.textContent = '복사됨';
             setTimeout(() => (act.textContent = '문장 복사'), 1400);
           });
