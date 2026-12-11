@@ -120,28 +120,43 @@
     return { text: best.t, start: chunkStart + best.s, end: chunkStart + best.e };
   }
 
-  /** 문서들에서 '시한이 있는 요구 문장'을 뽑아 정렬 */
+  /** 문장 후보를 문장 단위로 다시 나눈다(원문 위치 포함) */
+  function splitSentences(text, base) {
+    base = base || 0;
+    const out = [];
+    const re = /[^.!?。？！\n]+[.!?。？！]?/g;
+    let m;
+    while ((m = re.exec(text))) {
+      if (m[0].trim()) out.push({ t: m[0].trim(), s: base + m.index, e: base + m.index + m[0].length });
+    }
+    return out;
+  }
+  const SENT_END = /(다|요|까|시오|십시오|합니다)[.!?。]?$/;
+
+  /** 문서들에서 '시한이 있거나 요구가 분명한 문장'을 뽑아 정렬 */
   function extractTodos(chunks, nameOf) {
     const seen = new Set();
-    const items = [];
+    const dated = [], plain = [];
     for (const c of chunks) {
-      if (!ACT_RE.test(c.text)) continue;
-      const m = c.text.match(DATE_RE);
-      const when = m ? m[0].replace(/\s+/g, ' ').trim() : '';
-      const key = (when + c.text).slice(0, 60);
+      const sents = splitSentences(c.text, c.start);
+      const pick = sents.find((sp) => DATE_RE.test(sp.t)) || sents.find((sp) => ACT_RE.test(sp.t));
+      if (!pick || !SENT_END.test(pick.t)) continue;      // 제목·머리말은 제외
+      const key = pick.t.slice(0, 60);
       if (seen.has(key)) continue;
       seen.add(key);
-      const phone = c.text.match(PHONE_RE);
-      items.push({
-        when,
-        text: c.text,
+      const m = pick.t.match(DATE_RE);
+      const phone = pick.t.match(PHONE_RE);
+      const item = {
+        when: m ? m[0].replace(/\s+/g, ' ').trim() : '',
+        text: pick.t,
         doc: nameOf ? nameOf(c.docId) : '',
         phone: phone ? phone[1] : '',
-        full: fullDate(c.text),
-      });
+        full: fullDate(pick.t),
+      };
+      if (item.when) dated.push(item); else plain.push(item);
     }
-    items.sort((a, b) => (a.full || '9999').localeCompare(b.full || '9999'));
-    return items.slice(0, 12);
+    dated.sort((a, b) => (a.full || '9999').localeCompare(b.full || '9999'));
+    return dated.concat(plain.slice(0, 2)).slice(0, 12);
   }
 
   /** 일정 파일(.ics) 문자열 */
@@ -166,5 +181,5 @@
     return lines.join('\r\n');
   }
 
-  root.DapmanCore = { tokens, chunkText, lexicalRank, bestSentence, extractTodos, fullDate, buildIcs, STOP };
+  root.DapmanCore = { tokens, chunkText, lexicalRank, bestSentence, splitSentences, extractTodos, fullDate, buildIcs, STOP };
 })(window);
