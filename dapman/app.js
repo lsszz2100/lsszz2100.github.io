@@ -190,7 +190,10 @@
     } else {
       ranked = C.lexicalRank(state.chunks, query);
     }
-    const usable = (used === 'ai' ? ranked.filter((r) => r.score > 0.70) : ranked.filter((r) => r.norm > 0)).slice(0, 3);
+    const cut = used === 'ai'
+      ? Math.max(0.70, (ranked[0] ? ranked[0].score : 0) - 0.10)
+      : 0.45;
+    const usable = (used === 'ai' ? ranked.filter((r) => r.score >= cut) : ranked.filter((r) => r.norm >= cut)).slice(0, 3);
     renderAnswer(query, usable, used);
     el.todoPanel.hidden = true;
   }
@@ -224,7 +227,6 @@
       const bs = C.bestSentence(r.chunk.text, query, r.chunk.start);
       const shown = { start: bs.start, end: bs.end, docId: r.chunk.docId };
       card.innerHTML = `
-        <p class="q">${esc(query)}</p>
         <p class="sent">${highlightQuery(bs.text, query)}</p>
         <div class="meta">
           <span class="score">${used === 'ai' ? '뜻이 가까운 정도' : '낱말 일치'} ${pct}%</span>
@@ -254,7 +256,7 @@
       });
       el.answer.appendChild(card);
     });
-    el.resultMeta.textContent = used === 'ai' ? 'AI 모드' : '빠른 검색';
+    el.resultMeta.textContent = `‘${query}’ · ${used === 'ai' ? 'AI 모드' : '빠른 검색'}`;
   }
 
   // ───────────── 할 일
