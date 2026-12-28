@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>엑셀 반복 업무, 두 시간 만에 자동화</title>
+  <style>
+    :root {
+      --green: #1f8a4c;
+      --green-dark: #166b3a;
+      --green-soft: #e8f5ed;
+      --text: #1d2b24;
+      --muted: #5b6b63;
+      --line: #e3ebe6;
+      --bg: #f7faf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    /* 상단 히어로 */
+    .hero {
+      background: linear-gradient(160deg, #ffffff 0%, var(--green-soft) 100%);
+      padding: 96px 0 80px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--green);
+      border: 1px solid #cfe6d8;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5.5vw, 48px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--green); }
+    .hero p { color: var(--muted); font-size: 18px; }
+
+    /* 섹션 공통 */
+    section { padding: 72px 0; }
+    section + section { border-top: 1px solid var(--line); }
+    .label {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 28px;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+
+    /* 대상 */
+    .target {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--green);
+      border-radius: 12px;
+      padding: 24px 28px;
+      font-size: 18px;
+    }
+
+    /* 배우는 것 */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px 22px;
+    }
+    .card .num {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 18px; line-height: 1.45; }
+
+    /* 시간표 */
+    .timeline { list-style: none; }
+    .timeline li {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .timeline .part {
+      flex-shrink: 0;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 4px 12px;
+    }
+
+    /* 강사 소개 */
+    .instructor {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .avatar {
+      flex-shrink: 0;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 32px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .instructor p { color: var(--muted); font-size: 17px; }
+
+    /* 자주 묻는 질문 */
+    .faq { padding: 0 22px; }
+    .faq details + details { border-top: 1px solid var(--line); }
+    .faq summary { padding: 18px 0; cursor: pointer; font-weight: 600; }
+    .faq summary::marker { color: var(--green); }
+    .faq p { padding-bottom: 18px; color: var(--muted); }
+
+    /* 신청 */
+    .cta {
+      text-align: center;
+      background: var(--green-soft);
+      padding: 80px 0;
+    }
+    .cta h2 { margin-bottom: 12px; }
+    .cta p { color: var(--muted); margin-bottom: 32px; }
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 18px 56px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(31, 138, 76, 0.25);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid #9fd3b3; outline-offset: 4px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 28px 0;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 72px 0 60px; }
+      section { padding: 56px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .instructor { flex-direction: column; text-align: center; }
+      .timeline li { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">1인 강사 특강 · 2시간</span>
+      <h1>엑셀 반복 업무,<br><em>두 시간 만에 자동화</em></h1>
+      <p>매일 같은 입력, 매달 같은 보고서. 이제 엑셀에게 맡기세요.</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="label">WHO</div>
+        <h2>이런 분께 추천해요</h2>
+        <div class="target">엑셀을 <strong>처음 쓰는 직장인</strong>이라면 누구나 따라올 수 있어요.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="label">WHAT</div>
+        <h2>배우는 것 세 가지</h2>
+        <div class="cards">
+          <div class="card">
+            <div class="num">1</div>
+            <h3>반복 입력 자동 채우기</h3>
+          </div>
+          <div class="card">
+            <div class="num">2</div>
+            <h3>조건에 맞는 표 자동 정리</h3>
+          </div>
+          <div class="card">
+            <div class="num">3</div>
+            <h3>매달 만드는 보고서 서식 만들기</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="label">SCHEDULE</div>
+        <h2>시간표</h2>
+        <ol class="timeline">
+          <li><span class="part">1부</span>엑셀 기초 다지기</li>
+          <li><span class="part">2부</span>자동화 따라 하기</li>
+          <li><span class="part">3부</span>내 업무에 적용하기</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="label">INSTRUCTOR</div>
+        <h2>강사 소개</h2>
+        <div class="instructor">
+          <div class="avatar" aria-hidden="true">강</div>
+          <!-- 강사 소개 두 문장: 실제 내용으로 바꿔 주세요 -->
+          <p>10년 넘게 사무 현장에서 엑셀로 반복 업무를 줄여 온 실무형 강사입니다. 어려운 함수 대신 바로 써먹을 수 있는 방법만 골라 쉽게 알려 드립니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="label">FAQ</div>
+        <h2>자주 묻는 질문</h2>
+        <div class="card faq">
+          <details>
+            <summary>준비물은 무엇인가요?</summary>
+            <p>실습을 따라 하려면 엑셀을 사용할 수 있는 컴퓨터를 준비해 주세요.</p>
+          </details>
+          <details>
+            <summary>신청 후 환불할 수 있나요?</summary>
+            <p>환불 가능 여부와 신청 기한은 결제 전에 강사에게 확인해 주세요.</p>
+          </details>
+          <details>
+            <summary>어떤 방식으로 수강하나요?</summary>
+            <p>두 시간 동안 엑셀 기초를 익히고, 강사를 따라 자동화를 실습한 뒤 내 업무에 적용해 봐요.</p>
+          </details>
+          <details>
+            <summary>강의를 다시 볼 수 있나요?</summary>
+            <p>다시 보기 제공 여부와 시청 기간은 신청 전에 강사에게 확인해 주세요.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>지금 바로 신청하세요</h2>
+        <p>두 시간 투자로 매달의 반복 업무를 줄여 보세요.</p>
+        <div><strong class="badge">수강료 9,800원</strong></div>
+        <!-- 신청 주소가 정해지면 href 안에 넣어 주세요 -->
+        <a class="btn" href="">신청하기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 엑셀 자동화 특강</footer>
+
+</body>
+</html>
