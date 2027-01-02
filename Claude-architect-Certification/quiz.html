@@ -1805,8 +1805,8 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--border-
     var diff = scaled - DATA.exam.passingScore;
     var modeLabel = r.mode === 'exam' ? '시험 모드' : (r.source === 'wrong' ? '오답 노트' : '연습 모드');
     var passingNote = diff >= 0
-      ? '<span class="ok-text">합격선 +' + diff + '</span>'
-      : '<span class="bad-text">합격선 ' + diff + '</span>';
+      ? '<span class="ok-text">합격선 ' + DATA.exam.passingScore + '점 대비 +' + diff + '점</span>'
+      : '<span class="bad-text">합격선 ' + DATA.exam.passingScore + '점까지 ' + (-diff) + '점 부족</span>';
 
     var domainsHtml = r.perDomain.map(function (pd) {
       var info = DOMAINS[pd.id];
@@ -1849,7 +1849,7 @@ kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--border-
         '<p class="eyebrow">' + modeLabel + ' 결과' + (r.timedOut ? ' · 시간 종료' : '') + '</p>' +
         '<div class="score-ring" style="--p:' + r.percent + '"><div class="ring-text"><strong>' + r.percent + '%</strong><span>' + r.correct + ' / ' + r.total + '</span></div></div>' +
         '<h1>' + esc(g.label) + ' <span class="grade-note">' + esc(g.note) + '</span></h1>' +
-        '<p class="scaled">1000점 환산 <strong>' + scaled + '점</strong> · 합격선 ' + DATA.exam.passingScore + '점 (' + passingNote + ') · 소요 ' + fmtDuration(r.elapsedMs) + '</p>' +
+        '<p class="scaled">1000점 환산 <strong>' + scaled + '점</strong> · ' + passingNote + ' · 소요 ' + fmtDuration(r.elapsedMs) + '</p>' +
         '<p class="note">1000점 환산은 모든 문항의 배점이 같다고 가정한 참고값입니다. 실제 시험은 ' + DATA.exam.questions + '문항 ' + DATA.exam.minutes + '분, 합격 ' + DATA.exam.passingScore + '/' + DATA.exam.maxScore + '(스케일 점수)입니다.</p>' +
       '</section>' +
 
