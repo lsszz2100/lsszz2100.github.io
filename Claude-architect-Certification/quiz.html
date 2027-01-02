@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Architect 연습 퀴즈 — CCAR-F 도메인별 50문항</title>
+<meta name="description" content="Claude Certified Architect – Foundations(CCAR-F) 도메인별 연습 문제 50선을 연습 모드·시험 모드로 풀고 도메인별 정답률과 해설을 확인하는 오프라인 퀴즈.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #f0ede6;
+  --border: #e0dbd1;
+  --border-strong: #cbc4b6;
+  --text: #1e1d1a;
+  --muted: #6a655c;
+  --accent: #c96442;
+  --accent-strong: #a54a2b;
+  --accent-soft: #f8e7e0;
+  --ok: #1a7f37;
+  --ok-soft: #e2f3e7;
+  --ok-border: #9ed4ae;
+  --bad: #b83a2c;
+  --bad-soft: #fbe8e5;
+  --bad-border: #e8aaa2;
+  --warn: #9a6700;
+  --ring-track: #e8e3da;
+  --shadow: 0 1px 2px rgba(30, 25, 15, .05), 0 10px 30px rgba(30, 25, 15, .06);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171614;
+    --surface: #22201c;
+    --surface-2: #2c2924;
+    --border: #3a352e;
+    --border-strong: #4d463c;
+    --text: #f1ede4;
+    --muted: #a9a294;
+    --accent: #e1825f;
+    --accent-strong: #f09a78;
+    --accent-soft: #3b2a22;
+    --ok: #6fd08a;
+    --ok-soft: #1d3325;
+    --ok-border: #2f6b42;
+    --bad: #f08a7c;
+    --bad-soft: #3b2320;
+    --bad-border: #7a3a31;
+    --warn: #e3b341;
+    --ring-track: #332f28;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .25);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent-strong); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+code {
+  font-family: var(--mono);
+  font-size: .9em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: .08em .38em;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.wrap { max-width: 840px; margin: 0 auto; padding: 0 18px; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 54px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: none; border: 0; padding: 4px 2px;
+  font-weight: 700; font-size: 15px; letter-spacing: -.01em;
+}
+.brand-mark {
+  display: inline-grid; place-items: center;
+  background: var(--accent); color: #fff;
+  border-radius: 7px; padding: 2px 7px; font-size: 12px; font-weight: 800; letter-spacing: .04em;
+}
+.top-status { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+main { padding: 26px 0 72px; }
+
+/* Hero */
+.hero { padding: 10px 0 22px; }
+.eyebrow { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+.hero h1 { margin: 0 0 10px; font-size: clamp(30px, 6vw, 42px); line-height: 1.15; letter-spacing: -.03em; }
+.lead { margin: 0 0 18px; color: var(--muted); font-size: 16px; max-width: 64ch; }
+.lead strong { color: var(--text); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.facts > div {
+  flex: 1 1 130px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 10px 14px; display: flex; flex-direction: column; line-height: 1.3;
+}
+.facts strong { font-size: 17px; letter-spacing: -.01em; }
+.facts span { font-size: 12.5px; color: var(--muted); }
+
+.section-title { font-size: 15px; margin: 22px 0 10px; color: var(--muted); font-weight: 700; letter-spacing: .01em; }
+
+/* Mode cards */
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode-card {
+  text-align: left; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 15px 16px; display: flex; flex-direction: column; gap: 6px;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.mode-card:hover { border-color: var(--border-strong); }
+.mode-card.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.mode-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mode-name { font-weight: 800; font-size: 17px; }
+.pill { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
+.mode-card.on .pill { background: var(--surface); color: var(--accent-strong); border-color: var(--accent); }
+.mode-desc { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+/* Panels */
+.panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 18px 20px; margin-top: 16px; box-shadow: var(--shadow);
+}
+.panel h2 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.link, .text-btn { background: none; border: 0; padding: 4px 2px; color: var(--accent-strong); font-size: 13.5px; font-weight: 600; }
+.link:hover, .text-btn:hover { text-decoration: underline; }
+
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
+.chip {
+  text-align: left; background: var(--surface-2); border: 1.5px solid transparent; border-radius: 12px;
+  padding: 9px 11px; display: flex; flex-direction: column; gap: 1px; line-height: 1.35;
+  transition: border-color .15s, background .15s;
+}
+.chip:hover { border-color: var(--border-strong); }
+.chip.on { border-color: var(--accent); background: var(--accent-soft); }
+.chip-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.chip.on .chip-top { color: var(--accent-strong); }
+.chip-name { font-size: 13.5px; font-weight: 700; }
+.chip-count { font-size: 12px; color: var(--muted); }
+
+.options-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 14px; }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.select-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.select-wrap select {
+  font: inherit; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 9px; padding: 5px 10px;
+}
+
+.primary {
+  background: var(--accent); color: #fff; border: 1px solid var(--accent-strong);
+  border-radius: 11px; padding: 9px 18px; font-weight: 700; font-size: 15px;
+  transition: filter .15s, transform .05s;
+}
+.primary:hover:not(:disabled) { filter: brightness(1.06); }
+.primary:active:not(:disabled) { transform: translateY(1px); }
+.primary.big { width: 100%; padding: 13px 18px; font-size: 16px; margin-top: 4px; }
+.ghost {
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 11px;
+  padding: 9px 16px; font-weight: 600; font-size: 14.5px;
+}
+.ghost:hover:not(:disabled) { background: var(--surface-2); }
+.hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.hint.warn { color: var(--warn); }
+
+/* Quick actions (resume / wrong note) */
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.quick-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+}
+.quick-card strong { font-size: 14.5px; }
+.quick-card span.q-sub { font-size: 13px; color: var(--muted); }
+.quick-card .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: auto; }
+.quick-card .primary, .quick-card .ghost { padding: 7px 14px; font-size: 14px; }
+
+/* History */
+.history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.history-list li { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px dashed var(--border); font-size: 13.5px; }
+.history-list li:last-child { border-bottom: 0; }
+.h-date { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 118px; }
+.h-mode { font-size: 12px; font-weight: 700; padding: 0 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.h-score { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.foot { margin-top: 26px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.foot p { margin: 4px 0; }
+
+/* Quiz screen */
+.quiz-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px 18px; box-shadow: var(--shadow);
+}
+.quiz-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge { font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); border: 1px solid var(--accent); }
+.badge.exam { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
+.qcount { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qcount strong { color: var(--text); font-size: 15px; }
+.timer { margin-left: auto; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.timer.low { color: var(--bad); }
+.progress { height: 6px; border-radius: 999px; background: var(--surface-2); margin: 12px 0 16px; overflow: hidden; }
+.progress-bar { height: 100%; background: var(--accent); border-radius: 999px; transition: width .2s; }
+
+.q-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+.tag { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); }
+.tag.soft { background: var(--surface-2); color: var(--muted); }
+.flag-btn {
+  margin-left: auto; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 2px 11px; font-size: 12.5px; font-weight: 600; color: var(--muted);
+}
+.flag-btn.on { background: #fff3c4; border-color: #d9a400; color: #7a5b00; }
+@media (prefers-color-scheme: dark) { .flag-btn.on { background: #4a3c10; color: #ffd75e; border-color: #b08a1a; } }
+
+.q-topic { font-size: 20px; line-height: 1.35; margin: 0 0 8px; letter-spacing: -.02em; }
+.q-stem { font-size: 16px; margin: 0 0 14px; }
+.options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.option {
+  width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 11px;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 11px 13px; font-size: 15px; line-height: 1.55; transition: border-color .12s, background .12s;
+}
+.option:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.option .opt-letter {
+  flex: 0 0 auto; width: 26px; height: 26px; display: grid; place-items: center;
+  border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+  font-weight: 800; font-size: 13px; margin-top: 1px;
+}
+.option .opt-text { flex: 1 1 auto; }
+.option .opt-mark { flex: 0 0 auto; font-weight: 800; font-size: 16px; margin-top: 1px; }
+.option.chosen { border-color: var(--accent); background: var(--accent-soft); }
+.option.chosen .opt-letter { background: var(--accent); border-color: var(--accent-strong); color: #fff; }
+.option.correct { border-color: var(--ok-border); background: var(--ok-soft); }
+.option.correct .opt-letter { background: var(--ok); border-color: var(--ok); color: #fff; }
+.option.correct .opt-mark { color: var(--ok); }
+.option.wrong { border-color: var(--bad-border); background: var(--bad-soft); }
+.option.wrong .opt-letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+.option.wrong .opt-mark { color: var(--bad); }
+.option.dim { opacity: .68; }
+.option:disabled { cursor: default; }
+
+.feedback { margin-top: 14px; border-radius: 12px; padding: 12px 14px; border: 1px solid var(--border); background: var(--surface-2); }
+.feedback.ok { border-color: var(--ok-border); background: var(--ok-soft); }
+.feedback.bad { border-color: var(--bad-border); background: var(--bad-soft); }
+.fb-title { margin: 0 0 6px; font-weight: 800; font-size: 15.5px; }
+.feedback.ok .fb-title { color: var(--ok); }
+.feedback.bad .fb-title { color: var(--bad); }
+.fb-expl { margin: 0 0 6px; font-size: 14.5px; }
+.fb-label { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; padding: 0 7px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); margin-right: 4px; vertical-align: 1px; }
+.fb-review { margin: 0; font-size: 13.5px; }
+
+.quiz-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.quiz-nav .text-btn { margin: 0 auto; }
+.kbd-hint { margin: 12px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; background: var(--surface-2); }
+
+/* Exam palette */
+.palette-wrap { margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px 16px; box-shadow: var(--shadow); }
+.palette-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.palette-head h2 { font-size: 15px; margin: 0; }
+.palette-head span { font-size: 13px; color: var(--muted); }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-bottom: 12px; }
+.pbtn {
+  height: 36px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--surface-2);
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; position: relative;
+}
+.pbtn.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+.pbtn.flagged::after { content: ''; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: #d9a400; }
+.pbtn.current { outline: 2.5px solid var(--text); outline-offset: 1px; }
+.palette-wrap .primary { width: 100%; }
+
+/* Result screen */
+.result-hero { text-align: center; padding: 12px 0 6px; }
+.score-ring {
+  width: 148px; height: 148px; margin: 12px auto 14px; border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--ring-track) 0);
+  display: grid; place-items: center; position: relative;
+}
+.score-ring::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); }
+.ring-text { position: relative; text-align: center; line-height: 1.15; }
+.ring-text strong { display: block; font-size: 32px; letter-spacing: -.03em; }
+.ring-text span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.result-hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
+.grade-note { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.scaled { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+.scaled strong { color: var(--text); }
+.ok-text { color: var(--ok); font-weight: 700; }
+.bad-text { color: var(--bad); font-weight: 700; }
+.note { font-size: 12.5px; color: var(--muted); max-width: 62ch; margin: 0 auto; }
+
+.domain-results { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 14px; }
+.dr-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 14px; }
+.dr-name { font-weight: 700; }
+.dr-score { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.bar { height: 8px; border-radius: 999px; background: var(--surface-2); margin: 5px 0 4px; overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: 999px; background: var(--ok); }
+.bar > span.mid { background: var(--warn); }
+.bar > span.low { background: var(--bad); }
+.dr-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+.count-pill { font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.all-correct { margin: 10px 0 0; color: var(--ok); font-weight: 700; }
+
+.wrong-item { border: 1px solid var(--border); border-radius: 12px; margin-top: 9px; background: var(--surface); }
+.wrong-item summary { cursor: pointer; padding: 10px 13px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 9px; font-size: 14px; }
+.wrong-item summary::marker { color: var(--muted); }
+.wi-num { font-weight: 800; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.wi-topic { font-weight: 700; }
+.wi-score { margin-left: auto; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.wi-body { padding: 0 13px 13px; border-top: 1px dashed var(--border); }
+.wi-stem { margin: 10px 0 8px; font-size: 14.5px; }
+.wi-opts { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
+.wi-opts li { display: flex; gap: 8px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border); }
+.wi-opts li.correct { border-color: var(--ok-border); background: var(--ok-soft); }
+.wi-opts li.wrong { border-color: var(--bad-border); background: var(--bad-soft); }
+.wi-opts .wi-letter { font-weight: 800; min-width: 14px; }
+
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.result-actions .primary { flex: 1 1 240px; }
+.result-actions .ghost, .result-actions button:not(.primary):not(.ghost) {
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 11px; padding: 9px 16px; font-weight: 600; font-size: 14.5px;
+}
+.result-actions button:not(.primary):not(.ghost):hover:not(:disabled) { background: var(--surface-2); }
+
+@media (max-width: 620px) {
+  .mode-grid, .quick-grid { grid-template-columns: 1fr; }
+  .why { display: none; }
+  .q-topic { font-size: 18px; }
+  .facts > div { flex-basis: 100px; }
+  .quiz-nav .text-btn { display: none; }
+  .h-date { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <button type="button" class="brand" id="btn-brand"><span class="brand-mark">CCAR-F</span> 연습 퀴즈</button>
+    <span class="top-status" id="top-status"></span>
+  </div>
+</header>
+<main class="wrap">
+  <div id="app"></div>
+</main>
+<script id="quiz-data" type="application/json">{
+  "title": "Claude Certified Architect – Foundations 연습 퀴즈",
+  "exam": {
+    "questions": 60,
+    "minutes": 120,
+    "passingScore": 720,
+    "maxScore": 1000,
+    "minutesPerQuestion": 2,
+    "version": "v1.2 (2026-12)"
+  },
+  "grading": [
+    {
+      "min_percent": 90,
+      "label": "우수",
+      "note": "합격 준비 완료"
+    },
+    {
+      "min_percent": 76,
+      "label": "양호",
+      "note": "약점 도메인 추가 학습"
+    },
+    {
+      "min_percent": 60,
+      "label": "보통",
+      "note": "전체 복습 필요"
+    },
+    {
+      "min_percent": 0,
+      "label": "부족",
+      "note": "기초 챕터부터 재학습"
+    }
+  ],
+  "source": {
+    "page": "pages/26_practice_questions.md",
+    "page_url": "https://github.com/lsszz2100/Claude-architect-Certification/blob/main/pages/26_practice_questions.md",
+    "repo_url": "https://github.com/lsszz2100/Claude-architect-Certification",
+    "book_url": "https://wikidocs.net/book/19518",
+    "quiz_url": "https://lsszz2100.github.io/Claude-architect-Certification/quiz.html"
+  },
+  "domains": [
+    {
+      "id": 1,
+      "name": "Agentic Architecture & Orchestration",
+      "short": "Agentic Architecture",
+      "weight": 27,
+      "chapters": "Ch.04–06",
+      "review_url": "https://github.com/lsszz2100/Claude-architect-Certification/blob/main/pages/04_agentic_intro.md",
+      "first_question": 1,
+      "last_question": 14
+    },
+    {
+      "id": 2,
+      "name": "Tool Design & MCP Integration",
+      "short": "Tool Design & MCP",
+      "weight": 18,
+      "chapters": "Ch.07–08",
+      "review_url": "https://github.com/lsszz2100/Claude-architect-Certification/blob/main/pages/07_tool_design.md",
+      "first_question": 15,
+      "last_question": 22
+    },
+    {
+      "id": 3,
+      "name": "Claude Code Configuration & Workflows",
+      "short": "Claude Code",
+      "weight": 20,
+      "chapters": "Ch.09–11",
+      "review_url": "https://github.com/lsszz2100/Claude-architect-Certification/blob/main/pages/09_claude_code.md",
+      "first_question": 23,
+      "last_question": 31
+    },
+    {
+      "id": 4,
+      "name": "Prompt Engineering & Structured Output",
+      "short": "Prompt Engineering",
+      "weight": 20,
+      "chapters": "Ch.12–14",
+      "review_url": "https://github.com/lsszz2100/Claude-architect-Certification/blob/main/pages/12_prompt_basics.md",
+      "first_question": 32,
+      "last_question": 40
+    },
+    {
+      "id": 5,
+      "name": "Context Management & Reliability",
+      "short": "Context Management",
+      "weight": 15,
+      "chapters": "Ch.15–16",
+      "review_url": "https://github.com/lsszz2100/Claude-architect-Certification/blob/main/pages/15_context_management.md",
+      "first_question": 41,
+      "last_question": 50
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "domain": 1,
+      "topic": "에이전틱 루프 기본",
+      "stem": "에이전트가 `stop_reason == \"tool_use\"`를 받았을 때 올바른 동작은?",
+      "options": [
+        "루프 종료",
+        "툴 실행 후 결과를 messages에 추가하고 다음 API 호출",
+        "오류로 처리",
+        "새 세션 시작"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 2,
+      "domain": 1,
+      "topic": "서브에이전트 컨텍스트",
+      "stem": "서브에이전트가 코디네이터의 정보에 접근하려면?",
+      "options": [
+        "자동으로 접근 가능",
+        "공유 메모리 사용",
+        "코디네이터가 Task 호출 시 컨텍스트를 명시적으로 전달",
+        "환경 변수로 공유"
+      ],
+      "answer": 2,
+      "explanation": "자동 상속 없음, 명시적 전달 필수"
+    },
+    {
+      "id": 3,
+      "domain": 1,
+      "topic": "allowedTools 설정",
+      "stem": "서브에이전트를 스폰하기 위해 코디네이터의 allowedTools에 반드시 포함해야 하는 것은?",
+      "options": [
+        "\"SubAgent\"",
+        "\"Task\"",
+        "\"Spawn\"",
+        "\"Agent\""
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 4,
+      "domain": 1,
+      "topic": "병렬 실행",
+      "stem": "3개의 서브에이전트를 병렬로 실행하려면?",
+      "options": [
+        "3번의 별도 API 호출",
+        "코디네이터의 한 응답에서 3개의 Task를 동시에 호출",
+        "async/await로 비동기 실행",
+        "3개의 코디네이터 인스턴스 사용"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 5,
+      "domain": 1,
+      "topic": "프로그래밍적 강제 vs 프롬프트",
+      "stem": "어떤 경우에 프롬프트 지시 대신 프로그래밍적 강제가 필요한가?",
+      "options": [
+        "스타일 가이드 준수",
+        "응답 형식 설정",
+        "금전적 결과가 있는 비즈니스 로직 (예: 결제 승인)",
+        "언어 설정"
+      ],
+      "answer": 2,
+      "explanation": "Critical 비즈니스 로직 = 프로그래밍적 강제"
+    },
+    {
+      "id": 6,
+      "domain": 1,
+      "topic": "PostToolUse 훅 용도",
+      "stem": "PostToolUse 훅의 주요 사용 목적은?",
+      "options": [
+        "툴 호출 차단",
+        "툴 결과 변환/정규화",
+        "새 툴 추가",
+        "세션 관리"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 7,
+      "domain": 1,
+      "topic": "PreToolUse 훅",
+      "stem": "PreToolUse 훅에서 가능한 것은?",
+      "options": [
+        "툴 결과 수정",
+        "툴 호출 차단 및 정책 강제",
+        "새 툴 생성",
+        "다른 에이전트 스폰"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 8,
+      "domain": 1,
+      "topic": "`fork_session`",
+      "stem": "fork_session의 주요 사용 목적은?",
+      "options": [
+        "현재 세션 삭제",
+        "공통 기준점에서 독립적인 여러 탐색 경로 시작",
+        "세션 병합",
+        "세션 백업"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 9,
+      "domain": 1,
+      "topic": "태스크 분해 — 프롬프트 체이닝",
+      "stem": "프롬프트 체이닝이 가장 적합한 상황은?",
+      "options": [
+        "탐색 범위를 미리 알 수 없을 때",
+        "각 단계가 이전 결과에 의존하는 고정 워크플로우",
+        "여러 독립적인 분석이 필요할 때",
+        "빠른 병렬 처리가 필요할 때"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 10,
+      "domain": 1,
+      "topic": "에이전트 루프 안전장치",
+      "stem": "에이전트 루프에서 최대 반복 횟수(예: 50)의 역할은?",
+      "options": [
+        "주요 종료 조건",
+        "성능 최적화",
+        "무한 루프 방지용 안전망 (보조적 역할)",
+        "API 비용 제어"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 11,
+      "domain": 1,
+      "topic": "Hub-and-Spoke 장점",
+      "stem": "Hub-and-Spoke 아키텍처의 주요 장점은?",
+      "options": [
+        "모든 에이전트가 서로 직접 통신",
+        "코디네이터가 정보 흐름을 중앙에서 관리, 서브에이전트 간 직접 통신 없음",
+        "분산 처리로 인한 속도 향상",
+        "각 에이전트의 완전한 자율성"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 12,
+      "domain": 1,
+      "topic": "세션 재개",
+      "stem": "이름 있는 세션을 재개하는 올바른 방법은?",
+      "options": [
+        "`claude --session \"session-name\"`",
+        "`claude --resume \"session-name\"`",
+        "`claude --continue \"session-name\"`",
+        "`claude --load \"session-name\"`"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 13,
+      "domain": 1,
+      "topic": "동적 분해 vs 정적",
+      "stem": "동적 분해가 정적 분해보다 적합한 상황은?",
+      "options": [
+        "항상 5단계를 거치는 문서 처리",
+        "주제마다 필요한 분석 영역이 다른 연구 시스템",
+        "고정된 ETL 파이프라인",
+        "표준화된 보고서 생성"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 14,
+      "domain": 1,
+      "topic": "컨텍스트 전달 실수",
+      "stem": "서브에이전트가 예상치 못한 결과를 반환하는 가장 흔한 원인은?",
+      "options": [
+        "모델 버전 불일치",
+        "API 키 오류",
+        "코디네이터 컨텍스트를 전달하지 않아 서브에이전트가 배경 정보 부족",
+        "네트워크 지연"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 15,
+      "domain": 2,
+      "topic": "툴 설명의 역할",
+      "stem": "툴 설명(description)의 주요 역할은?",
+      "options": [
+        "API 문서 생성",
+        "LLM이 어떤 툴을 사용할지 결정하는 1차적 메커니즘",
+        "타입 검증",
+        "에러 메시지 생성"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 16,
+      "domain": 2,
+      "topic": "에러 분류 — 재시도 가능",
+      "stem": "다음 중 `isRetryable: true`인 에러는?",
+      "options": [
+        "권한 없음 (permission)",
+        "서버 타임아웃 (transient)",
+        "정책 위반 (business)",
+        "잘못된 입력 형식 (validation)"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 17,
+      "domain": 2,
+      "topic": "`tool_choice`: any",
+      "stem": "`tool_choice: \"any\"`의 의미는?",
+      "options": [
+        "모든 툴 동시 사용",
+        "툴 선택 비활성화",
+        "모델이 반드시 어떤 툴이든 하나를 호출해야 함",
+        "가장 적합한 툴 자동 선택"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 18,
+      "domain": 2,
+      "topic": "툴 수 최적화",
+      "stem": "에이전트에 제공할 최적 툴 수는?",
+      "options": [
+        "최대한 많이 (더 많은 기능)",
+        "18개 이하 (선택 신뢰도 유지)",
+        "정확히 5개",
+        "도메인에 따라 제한 없음"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 19,
+      "domain": 2,
+      "topic": "MCP 범위 — 팀 공유",
+      "stem": "팀이 공유해야 하는 MCP 서버 설정 위치는?",
+      "options": [
+        "`~/.claude.json`",
+        "`~/.claude/mcp.json`",
+        "`.mcp.json` (프로젝트 루트)",
+        "`CLAUDE.md`"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 20,
+      "domain": 2,
+      "topic": "환경 변수 확장",
+      "stem": ".mcp.json에서 환경 변수를 참조하는 올바른 형식은?",
+      "options": [
+        "`$GITHUB_TOKEN`",
+        "`${GITHUB_TOKEN}`",
+        "`ENV:GITHUB_TOKEN`",
+        "`%GITHUB_TOKEN%`"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 21,
+      "domain": 2,
+      "topic": "Grep vs Glob",
+      "stem": "파일 내용에서 특정 함수 호출을 찾을 때 사용해야 하는 툴은?",
+      "options": [
+        "Glob",
+        "Read",
+        "Grep",
+        "Bash"
+      ],
+      "answer": 2,
+      "explanation": "파일 내용 검색 = Grep"
+    },
+    {
+      "id": 22,
+      "domain": 2,
+      "topic": "빈 결과 vs 접근 실패",
+      "stem": "데이터베이스 쿼리에서 레코드가 없는 경우와 DB 연결 실패를 어떻게 구분해야 하는가?",
+      "options": [
+        "두 경우 모두 동일한 null 반환",
+        "빈 배열(레코드 없음) vs 에러 객체(접근 실패)로 명확히 구분",
+        "두 경우 모두 예외 발생",
+        "항상 재시도 후 구분"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 23,
+      "domain": 3,
+      "topic": "CLAUDE.md 우선순위",
+      "stem": "CLAUDE.md 계층에서 가장 높은 우선순위는?",
+      "options": [
+        "프로젝트 루트 `.claude/CLAUDE.md`",
+        "사용자 `~/.claude/CLAUDE.md`",
+        "서브디렉토리 `CLAUDE.md`",
+        "모두 동일"
+      ],
+      "answer": 2,
+      "explanation": "더 구체적인 (가까운) 파일이 우선 적용"
+    },
+    {
+      "id": 24,
+      "domain": 3,
+      "topic": "팀 공유 커맨드 위치",
+      "stem": "팀 전체가 사용할 `/deploy` 커맨드 파일 위치는?",
+      "options": [
+        "`~/.claude/commands/deploy.md`",
+        "`.claude/commands/deploy.md`",
+        "`CLAUDE.md` 내 정의",
+        "`.mcp.json`"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 25,
+      "domain": 3,
+      "topic": "CLAUDE.md vs .claude/rules/",
+      "stem": "`.claude/rules/`의 YAML 파일을 사용하는 주된 이유는?",
+      "options": [
+        "CLAUDE.md보다 우선순위가 높음",
+        "특정 파일 패턴(glob)에만 조건부로 규칙 적용",
+        "더 많은 규칙 포함 가능",
+        "성능 최적화"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 26,
+      "domain": 3,
+      "topic": "Plan Mode 트리거",
+      "stem": "Plan Mode가 필요한 상황은?",
+      "options": [
+        "단일 파일 함수 추가",
+        "명확한 스택 트레이스가 있는 버그 수정",
+        "30개 이상 파일에 영향을 미치는 마이크로서비스 분리",
+        "변수명 변경"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 27,
+      "domain": 3,
+      "topic": "-p 플래그",
+      "stem": "Claude Code에서 `-p` 플래그의 역할은?",
+      "options": [
+        "프로필 설정",
+        "비대화형(headless) 단일 실행 모드",
+        "프롬프트 파일 지정",
+        "프리미엄 모드 활성화"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 28,
+      "domain": 3,
+      "topic": "context: fork",
+      "stem": "Skills/커맨드에서 `context: fork`의 효과는?",
+      "options": [
+        "현재 세션 복제",
+        "격리된 서브에이전트에서 실행 (현재 세션 컨텍스트 보호)",
+        "포크 프로세스 생성",
+        "병렬 세션 시작"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 29,
+      "domain": 3,
+      "topic": "@import 문법",
+      "stem": "CLAUDE.md에서 다른 파일을 포함하는 방법은?",
+      "options": [
+        "`#include backend/CLAUDE.md`",
+        "`{{import backend/CLAUDE.md}}`",
+        "`@backend/CLAUDE.md`",
+        "`!include backend/CLAUDE.md`"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 30,
+      "domain": 3,
+      "topic": "--output-format json",
+      "stem": "CI/CD에서 `--output-format json`의 주요 목적은?",
+      "options": [
+        "더 빠른 응답",
+        "기계가 파싱할 수 있는 구조화된 출력",
+        "저장 공간 절약",
+        "인코딩 문제 해결"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 31,
+      "domain": 3,
+      "topic": "사용자 CLAUDE.md",
+      "stem": "`~/.claude/CLAUDE.md`의 특징은?",
+      "options": [
+        "팀과 자동으로 공유됨",
+        "버전 관리됨",
+        "개인 전용, 팀 공유 안 됨",
+        "모든 프로젝트에서 무시됨"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 32,
+      "domain": 4,
+      "topic": "명시적 기준의 중요성",
+      "stem": "\"보수적으로 평가하라\"는 지시의 문제점은?",
+      "options": [
+        "너무 길다",
+        "모호하다 — 에이전트마다 \"보수적\"의 기준이 다르다",
+        "문법 오류",
+        "성능 저하"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 33,
+      "domain": 4,
+      "topic": "Few-Shot 최적 수",
+      "stem": "Few-shot 예시의 최적 수는?",
+      "options": [
+        "1개",
+        "2-4개 (각각 다른 케이스)",
+        "10개 이상",
+        "케이스마다 1개"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 34,
+      "domain": 4,
+      "topic": "`tool_use`의 보장",
+      "stem": "`tool_use`가 보장하는 것은?",
+      "options": [
+        "의미적으로 올바른 값",
+        "JSON 구문 오류 없음",
+        "완전한 데이터 추출",
+        "실시간 처리"
+      ],
+      "answer": 1,
+      "explanation": "구문 오류 제거. 의미적 검증은 별도 필요"
+    },
+    {
+      "id": 35,
+      "domain": 4,
+      "topic": "nullable 필드",
+      "stem": "없을 수 있는 선택적 필드를 어떻게 정의해야 하는가?",
+      "options": [
+        "required 목록에서 제외",
+        "`{\"type\": [\"string\", \"null\"]}`로 정의하고 null 사용 지시",
+        "기본값 설정",
+        "필드 자체를 삭제"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 36,
+      "domain": 4,
+      "topic": "Batch API 적합 사용 사례",
+      "stem": "Batch API가 부적합한 사용 사례는?",
+      "options": [
+        "야간 보고서 생성",
+        "주간 코드베이스 분석",
+        "PR 머지 전 자동 코드 리뷰 (즉각 응답 필요)",
+        "대량 문서 분류"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 37,
+      "domain": 4,
+      "topic": "자기 리뷰 한계",
+      "stem": "에이전트가 자신의 출력을 검토하는 것의 한계는?",
+      "options": [
+        "속도가 느림",
+        "비용이 많이 듦",
+        "같은 편향을 공유하여 자신의 실수를 발견하지 못함",
+        "API 제한"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 38,
+      "domain": 4,
+      "topic": "독립 인스턴스 리뷰",
+      "stem": "코드 리뷰 품질을 높이는 가장 효과적인 방법은?",
+      "options": [
+        "더 강력한 모델 사용",
+        "리뷰 시간 증가",
+        "원본 분석과 다른 독립 Claude 인스턴스로 리뷰",
+        "여러 번 자기 리뷰"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 39,
+      "domain": 4,
+      "topic": "멀티패스 리뷰",
+      "stem": "멀티패스 리뷰의 올바른 순서는?",
+      "options": [
+        "크로스파일 통합 → 개별 파일 분석",
+        "개별 파일 분석 → 크로스파일 통합 분석",
+        "동시에 모든 파일 분석",
+        "랜덤 순서"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 40,
+      "domain": 4,
+      "topic": "Batch API 특성",
+      "stem": "Batch API의 올바른 특성은?",
+      "options": [
+        "실시간 처리, 100% 비용 절감",
+        "최대 1시간 처리, 25% 비용 절감",
+        "최대 24시간 처리, 50% 비용 절감, SLA 없음",
+        "즉각 처리, 비용 동일"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 41,
+      "domain": 5,
+      "topic": "Lost-in-the-Middle",
+      "stem": "Lost-in-the-Middle 효과를 완화하는 방법은?",
+      "options": [
+        "컨텍스트 최소화",
+        "중요 정보를 컨텍스트의 처음과 끝에 배치",
+        "요약 사용 금지",
+        "짧은 메시지 사용"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 42,
+      "domain": 5,
+      "topic": "요약 보존 필수 항목",
+      "stem": "요약 시 반드시 보존해야 하는 항목은?",
+      "options": [
+        "문체와 어조",
+        "배경 설명",
+        "금액, 날짜, 주문 번호, 고객 ID 등 구체적 수치",
+        "인사말"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 43,
+      "domain": 5,
+      "topic": "에스컬레이션 기준",
+      "stem": "즉시 에스컬레이션해야 하는 상황은?",
+      "options": [
+        "고객이 화남",
+        "응답 자신감이 낮음",
+        "고객이 명시적으로 사람 연결을 요청",
+        "처리에 시간이 걸림"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 44,
+      "domain": 5,
+      "topic": "에스컬레이션 하지 말아야 할 상황",
+      "stem": "에스컬레이션하지 않아야 하는 상황은?",
+      "options": [
+        "정책 공백 발생",
+        "고객이 인간 상담원 요청",
+        "에이전트의 자신감 점수가 4/10",
+        "시스템에서 처리 불가한 예외"
+      ],
+      "answer": 2,
+      "explanation": "감정/자신감 기반 에스컬레이션 금지"
+    },
+    {
+      "id": 45,
+      "domain": 5,
+      "topic": "구조화된 에러 컨텍스트",
+      "stem": "에러 전파 시 포함해야 하는 정보는?",
+      "options": [
+        "스택 트레이스만",
+        "에러 유형, 시도된 작업, 부분 결과, 재시도 가능 여부, 대안",
+        "에러 코드만",
+        "타임스탬프만"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 46,
+      "domain": 5,
+      "topic": "스크래치패드 패턴",
+      "stem": "스크래치패드를 사용하는 주된 이유는?",
+      "options": [
+        "최종 응답 품질 향상",
+        "긴 세션에서 중간 상태와 결정을 기록하여 컨텍스트 저하 방지",
+        "API 비용 절감",
+        "응답 속도 향상"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 47,
+      "domain": 5,
+      "topic": "상충 정보 처리",
+      "stem": "두 소스에서 다른 날짜를 받았을 때 올바른 처리는?",
+      "options": [
+        "최신 날짜 선택",
+        "첫 번째 소스 우선",
+        "두 날짜 모두 출처와 함께 보고",
+        "중간값 사용"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 48,
+      "domain": 5,
+      "topic": "구조화된 사실 블록",
+      "stem": "긴 세션에서 중요한 사실을 유지하는 방법은?",
+      "options": [
+        "처음에만 언급",
+        "매 프롬프트에 핵심 사실을 구조화된 블록으로 반복 포함",
+        "별도 파일에 저장",
+        "요약으로 대체"
+      ],
+      "answer": 1,
+      "explanation": ""
+    },
+    {
+      "id": 49,
+      "domain": 5,
+      "topic": "컨텍스트 트리밍",
+      "stem": "컨텍스트가 한계에 가까워질 때 올바른 트리밍 전략은?",
+      "options": [
+        "오래된 메시지를 무작위로 삭제",
+        "전체 컨텍스트 초기화",
+        "가장 오래된 turn부터 제거하되 핵심 시스템 프롬프트와 최근 컨텍스트 유지",
+        "응답 길이 제한"
+      ],
+      "answer": 2,
+      "explanation": ""
+    },
+    {
+      "id": 50,
+      "domain": 5,
+      "topic": "에스컬레이션 정책 공백",
+      "stem": "정책이 명확하지 않은 예외 상황에서 에이전트는?",
+      "options": [
+        "가장 일반적인 정책 적용",
+        "처리 거부",
+        "에스컬레이션 (정책 공백은 에스컬레이션 조건)",
+        "고객에게 다시 물어봄"
+      ],
+      "answer": 2,
+      "explanation": "정책 공백 = 즉시 에스컬레이션"
+    }
+  ],
+  "meta": {
+    "question_count": 50,
+    "domain_counts": {
+      "1": 14,
+      "2": 8,
+      "3": 9,
+      "4": 9,
+      "5": 10
+    },
+    "explained_count": 7
+  }
+}</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+  var QUESTIONS = DATA.questions;
+  var DOMAIN_LIST = DATA.domains;
+  var BY_ID = {};
+  var DOMAINS = {};
+  QUESTIONS.forEach(function (q) { BY_ID[q.id] = q; });
+  DOMAIN_LIST.forEach(function (d) { DOMAINS[d.id] = d; });
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var STORE_KEY = 'ccarf-quiz-v1';
+  var app = document.getElementById('app');
+  var topStatus = document.getElementById('top-status');
+
+  // ---------- helpers ----------
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // Inline Markdown: escape HTML, then turn `code` spans into <code>.
+  function inlineMd(s) {
+    return esc(s).split(/(`[^`]+`)/g).map(function (part) {
+      if (part.length > 2 && part.charAt(0) === '`' && part.charAt(part.length - 1) === '`') {
+        return '<code>' + part.slice(1, -1) + '</code>';
+      }
+      return part;
+    }).join('');
+  }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function fmtClock(ms) {
+    var total = Math.max(0, Math.round(ms / 1000));
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    return h > 0 ? h + ':' + pad2(m) + ':' + pad2(s) : pad2(m) + ':' + pad2(s);
+  }
+  function fmtDuration(ms) {
+    var total = Math.max(0, Math.round(ms / 1000));
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    if (h > 0) return h + '시간 ' + m + '분';
+    if (m > 0) return m + '분 ' + s + '초';
+    return s + '초';
+  }
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // ---------- storage ----------
+  function defaultSettings() {
+    return { mode: 'practice', domains: DOMAIN_LIST.map(function (d) { return d.id; }), shuffle: true, limit: 0 };
+  }
+  function loadStore() {
+    var base = { wrong: {}, session: null, history: [], settings: defaultSettings() };
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return base;
+      var s = JSON.parse(raw) || {};
+      if (s.wrong && typeof s.wrong === 'object') base.wrong = s.wrong;
+      if (Array.isArray(s.history)) base.history = s.history.slice(0, 10);
+      if (s.session && Array.isArray(s.session.ids) && s.session.ids.length) base.session = s.session;
+      if (s.settings && typeof s.settings === 'object') {
+        var st = s.settings;
+        base.settings.mode = st.mode === 'exam' ? 'exam' : 'practice';
+        if (Array.isArray(st.domains)) {
+          var valid = st.domains.map(Number).filter(function (id) { return !!DOMAINS[id]; });
+          if (valid.length) base.settings.domains = valid;
+        }
+        base.settings.shuffle = st.shuffle !== false;
+        base.settings.limit = (typeof st.limit === 'number' && st.limit > 0) ? Math.floor(st.limit) : 0;
+      }
+    } catch (err) { /* unreadable storage: start fresh */ }
+    return base;
+  }
+  var store = loadStore();
+  function persist() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (err) { /* private mode or quota */ }
+  }
+  function wrongIds() {
+    return Object.keys(store.wrong).map(Number).filter(function (id) { return !!BY_ID[id]; }).sort(function (a, b) { return a - b; });
+  }
+
+  // ---------- state ----------
+  var view = 'start';     // start | quiz | result
+  var session = null;
+  var result = null;
+  var timerId = null;
+
+  // ---------- timer ----------
+  function stopTimer() { if (timerId) { window.clearInterval(timerId); timerId = null; } }
+  function startTimer() {
+    stopTimer();
+    timerId = window.setInterval(tick, 250);
+    tick();
+  }
+  function tick() {
+    if (view !== 'quiz' || !session) return;
+    var el = document.getElementById('timer');
+    if (session.mode === 'exam') {
+      var left = session.deadline == null ? (session.remainingMs || 0) : (session.deadline - Date.now());
+      if (el) {
+        el.textContent = '⏱ 남은 시간 ' + fmtClock(left);
+        el.classList.toggle('low', left <= 5 * 60 * 1000);
+      }
+      if (session.deadline != null && left <= 0) { finishQuiz(true); }
+    } else if (el) {
+      el.textContent = '경과 ' + fmtClock(Date.now() - (session.startedAt || Date.now()));
+    }
+  }
+
+  // ---------- quiz flow ----------
+  function poolIds(domains) {
+    var set = {};
+    domains.forEach(function (id) { set[id] = true; });
+    return QUESTIONS.filter(function (q) { return set[q.domain]; }).map(function (q) { return q.id; });
+  }
+  function saveSession() { store.session = session; persist(); }
+
+  function startQuiz(opts) {
+    let ids = opts.ids.slice();
+    if (opts.shuffle) ids = shuffle(ids);
+    if (!ids.length) return;
+    var now = Date.now();
+    var isExam = opts.mode === 'exam';
+    var examMs = ids.length * DATA.exam.minutesPerQuestion * 60000;
+    session = {
+      mode: isExam ? 'exam' : 'practice',
+      source: opts.source || 'custom',
+      ids: ids,
+      index: 0,
+      answers: {},
+      flags: {},
+      startedAt: now,
+      deadline: isExam ? now + examMs : null,
+      remainingMs: isExam ? examMs : null,
+      pausedAt: null
+    };
+    saveSession();
+    view = 'quiz';
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function startFromSettings() {
+    var s = store.settings;
+    var pool = poolIds(s.domains);
+    if (!pool.length) return;
+    var ids = pool;
+    if (s.limit && s.limit < ids.length) ids = shuffle(ids).slice(0, s.limit);
+    if (s.shuffle) ids = shuffle(ids);
+    startQuiz({ mode: s.mode, ids: ids, shuffle: false, source: 'custom' });
+  }
+
+  function pauseSession() {
+    if (!session) return;
+    var now = Date.now();
+    session.pausedAt = now;
+    if (session.mode === 'exam') {
+      session.remainingMs = Math.max(0, (session.deadline == null ? session.remainingMs : session.deadline - now));
+      session.deadline = null;
+    }
+    store.session = session;
+    persist();
+    stopTimer();
+    session = null;
+    view = 'start';
+    render();
+  }
+
+  function resumeSession() {
+    var ses = store.session;
+    if (!ses) return;
+    ses.ids = ses.ids.map(Number).filter(function (id) { return !!BY_ID[id]; });
+    if (!ses.ids.length) { store.session = null; persist(); renderStart(); return; }
+    if (typeof ses.index !== 'number' || ses.index < 0 || ses.index >= ses.ids.length) ses.index = 0;
+    if (!ses.answers || typeof ses.answers !== 'object') ses.answers = {};
+    if (!ses.flags || typeof ses.flags !== 'object') ses.flags = {};
+    var now = Date.now();
+    if (ses.pausedAt) {
+      ses.startedAt = (ses.startedAt || now) + (now - ses.pausedAt);
+      if (ses.mode === 'exam' && ses.remainingMs != null) ses.deadline = now + ses.remainingMs;
+      ses.pausedAt = null;
+    }
+    session = ses;
+    if (session.mode === 'exam' && session.deadline != null && session.deadline <= now) {
+      finishQuiz(true);
+      return;
+    }
+    view = 'quiz';
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function chooseOption(i) {
+    if (!session || i < 0 || i > 3) return;
+    var q = BY_ID[session.ids[session.index]];
+    if (session.mode === 'practice' && session.answers[q.id] !== undefined) return;
+    session.answers[q.id] = i;
+    saveSession();
+    renderQuiz();
+  }
+
+  function toggleFlag() {
+    if (!session || session.mode !== 'exam') return;
+    var qid = session.ids[session.index];
+    if (session.flags[qid]) delete session.flags[qid]; else session.flags[qid] = true;
+    saveSession();
+    renderQuiz();
+  }
+
+  function goPrev() {
+    if (!session || session.index === 0) return;
+    session.index -= 1;
+    saveSession();
+    renderQuiz();
+  }
+
+  function goNext() {
+    if (!session) return;
+    if (session.index < session.ids.length - 1) {
+      session.index += 1;
+      saveSession();
+      renderQuiz();
+    } else {
+      requestSubmit();
+    }
+  }
+
+  function requestSubmit() {
+    if (!session) return;
+    var unanswered = session.ids.filter(function (id) { return session.answers[id] === undefined; }).length;
+    if (unanswered > 0) {
+      var msg = (session.mode === 'exam'
+        ? '아직 ' + unanswered + '문항에 답하지 않았습니다.\n'
+        : unanswered + '문항에 답하지 않았습니다.\n') +
+        '답하지 않은 문항은 오답 처리됩니다. ' + (session.mode === 'exam' ? '제출할까요?' : '결과를 볼까요?');
+      if (!window.confirm(msg)) return;
+    }
+    finishQuiz(false);
+  }
+
+  function finishQuiz(timedOut) {
+    if (!session) return;
+    stopTimer();
+    var ids = session.ids;
+    var perDomain = {};
+    var wrongItems = [];
+    var correct = 0;
+    ids.forEach(function (id) {
+      var q = BY_ID[id];
+      var ans = session.answers[id];
+      var ok = ans === q.answer;
+      if (ok) correct += 1;
+      if (!perDomain[q.domain]) perDomain[q.domain] = { id: q.domain, correct: 0, total: 0 };
+      perDomain[q.domain].total += 1;
+      if (ok) perDomain[q.domain].correct += 1;
+      if (ans !== undefined) {
+        if (ok) {
+          delete store.wrong[id];
+        } else {
+          var w = store.wrong[id] || { count: 0 };
+          store.wrong[id] = { count: (w.count || 0) + 1, last: Date.now() };
+        }
+      }
+      if (!ok) wrongItems.push({ id: id, chosen: ans === undefined ? null : ans });
+    });
+    var total = ids.length;
+    var percent = total ? Math.round((correct / total) * 100) : 0;
+    var elapsedMs = Math.max(0, Date.now() - (session.startedAt || Date.now()));
+    result = {
+      mode: session.mode,
+      source: session.source || 'custom',
+      total: total,
+      correct: correct,
+      percent: percent,
+      perDomain: Object.keys(perDomain).map(function (k) { return perDomain[k]; }).sort(function (a, b) { return a.id - b.id; }),
+      wrongItems: wrongItems,
+      elapsedMs: elapsedMs,
+      timedOut: !!timedOut,
+      ids: ids.slice()
+    };
+    store.history.unshift({ at: Date.now(), mode: result.mode, correct: correct, total: total, percent: percent, seconds: Math.round(elapsedMs / 1000) });
+    store.history = store.history.slice(0, 10);
+    store.session = null;
+    persist();
+    session = null;
+    view = 'result';
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function gradeFor(percent) {
+    for (var i = 0; i < DATA.grading.length; i++) {
+      if (percent >= DATA.grading[i].min_percent) return DATA.grading[i];
+    }
+    return DATA.grading[DATA.grading.length - 1];
+  }
+
+  // ---------- top bar ----------
+  function updateTopbar() {
+    if (view === 'quiz' && session) {
+      topStatus.textContent = (session.mode === 'exam' ? '시험 모드' : (session.source === 'wrong' ? '오답 노트' : '연습 모드')) + ' · ' + (session.index + 1) + '/' + session.ids.length;
+    } else if (view === 'result' && result) {
+      topStatus.textContent = '결과 · ' + result.correct + '/' + result.total + ' (' + result.percent + '%)';
+    } else {
+      topStatus.textContent = '';
+    }
+  }
+
+  // ---------- render: start ----------
+  function renderStart(focusSel) {
+    var s = store.settings;
+    var pool = poolIds(s.domains);
+    var limitOpts = [{ value: 0, label: '전체 (' + pool.length + '문항)' }];
+    [10, 20, 30, 40].forEach(function (n) {
+      if (n < pool.length) limitOpts.push({ value: n, label: n + '문항' });
+    });
+    var validLimits = limitOpts.map(function (o) { return o.value; });
+    if (validLimits.indexOf(s.limit) < 0) s.limit = 0;
+    var count = s.limit ? Math.min(s.limit, pool.length) : pool.length;
+    var allOn = DOMAIN_LIST.every(function (d) { return s.domains.indexOf(d.id) >= 0; });
+    var isExam = s.mode === 'exam';
+
+    var chips = DOMAIN_LIST.map(function (d) {
+      var on = s.domains.indexOf(d.id) >= 0;
+      return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-domain="' + d.id + '" aria-pressed="' + on + '">' +
+        '<span class="chip-top"><span>D' + d.id + '</span><span>' + d.weight + '%</span></span>' +
+        '<span class="chip-name">' + esc(d.short) + '</span>' +
+        '<span class="chip-count">' + DATA.meta.domain_counts[String(d.id)] + '문항</span>' +
+        '</button>';
+    }).join('');
+
+    var quickHtml = '';
+    var ses = store.session;
+    var wIds = wrongIds();
+    if (ses || wIds.length) {
+      var cards = '';
+      if (ses) {
+        var resumeMode = ses.mode === 'exam' ? '시험 모드' : '연습 모드';
+        cards += '<div class="quick-card">' +
+          '<strong>진행 중인 퀴즈가 있습니다</strong>' +
+          '<span class="q-sub">' + resumeMode + ' · ' + (ses.index + 1) + ' / ' + ses.ids.length + '번째 문제</span>' +
+          '<div class="row"><button type="button" class="primary" id="btn-resume">이어서 풀기</button>' +
+          '<button type="button" class="text-btn" id="btn-discard">버리기</button></div></div>';
+      }
+      if (wIds.length) {
+        cards += '<div class="quick-card">' +
+          '<strong>오답 노트 · ' + wIds.length + '문항</strong>' +
+          '<span class="q-sub">최근에 틀린 문제만 모아 연습 모드로 다시 풉니다. 맞히면 오답 노트에서 빠집니다.</span>' +
+          '<div class="row"><button type="button" class="ghost" id="btn-wrong">오답 노트 다시 풀기 — ' + wIds.length + '문항</button></div></div>';
+      }
+      quickHtml = '<div class="quick-grid">' + cards + '</div>';
+    }
+
+    var historyHtml = '';
+    if (store.history.length) {
+      historyHtml = '<section class="panel">' +
+        '<div class="panel-head"><h2>최근 기록</h2><button type="button" class="link" id="btn-clear-history">기록 지우기</button></div>' +
+        '<ul class="history-list">' +
+        store.history.map(function (h) {
+          return '<li><span class="h-date">' + fmtDate(h.at) + '</span>' +
+            '<span class="h-mode">' + (h.mode === 'exam' ? '시험' : '연습') + '</span>' +
+            '<span class="h-score">' + h.correct + ' / ' + h.total + ' · ' + h.percent + '%</span></li>';
+        }).join('') +
+        '</ul></section>';
+    }
+
+    app.innerHTML =
+      '<section class="hero">' +
+        '<p class="eyebrow">Claude Certified Architect – Foundations · CCAR-F</p>' +
+        '<h1>연습 퀴즈</h1>' +
+        '<p class="lead">책 <strong>Ch.26 도메인별 연습 문제 ' + QUESTIONS.length + '선</strong>을 브라우저에서 바로 풉니다. 답을 고르면 정답과 해설을 확인하고, 결과표에서 도메인별 약점과 복습 챕터를 짚어 줍니다. 설치·로그인·네트워크 없이 동작합니다.</p>' +
+        '<div class="facts">' +
+          '<div><strong>' + QUESTIONS.length + '</strong><span>문제</span></div>' +
+          '<div><strong>' + DOMAIN_LIST.length + '</strong><span>도메인</span></div>' +
+          '<div><strong>' + DATA.exam.questions + '문항 · ' + DATA.exam.minutes + '분</strong><span>실제 시험 기준</span></div>' +
+        '</div>' +
+      '</section>' +
+
+      '<h2 class="section-title" id="mode-h">1. 모드 선택</h2>' +
+      '<div class="mode-grid" role="radiogroup" aria-labelledby="mode-h">' +
+        '<button type="button" class="mode-card' + (!isExam ? ' on' : '') + '" data-mode="practice" role="radio" aria-checked="' + (!isExam) + '">' +
+          '<span class="mode-head"><span class="mode-name">연습 모드</span><span class="pill">즉시 채점 · 해설</span></span>' +
+          '<span class="mode-desc">답을 고르는 즉시 정답과 해설을 보여 줍니다. 도메인을 골라 집중 복습할 때 좋습니다.</span>' +
+        '</button>' +
+        '<button type="button" class="mode-card' + (isExam ? ' on' : '') + '" data-mode="exam" role="radio" aria-checked="' + isExam + '">' +
+          '<span class="mode-head"><span class="mode-name">시험 모드</span><span class="pill">타이머 · 제출 채점</span></span>' +
+          '<span class="mode-desc">문항당 ' + DATA.exam.minutesPerQuestion + '분 타이머가 흐르고, 제출한 뒤에 점수·정답·해설을 한꺼번에 확인합니다. 검토 표시와 문제 번호판을 쓸 수 있습니다.</span>' +
+        '</button>' +
+      '</div>' +
+
+      '<section class="panel" aria-labelledby="domain-h">' +
+        '<div class="panel-head"><h2 id="domain-h">2. 도메인 선택</h2>' +
+          '<button type="button" class="link" id="btn-toggle-all">' + (allOn ? '전체 해제' : '전체 선택') + '</button></div>' +
+        '<div class="chips" id="domain-chips">' + chips + '</div>' +
+        '<div class="options-row">' +
+          '<label class="check"><input type="checkbox" id="opt-shuffle"' + (s.shuffle ? ' checked' : '') + '><span>문제 순서 섞기</span></label>' +
+          '<label class="select-wrap"><span>문항 수</span><select id="opt-limit">' +
+            limitOpts.map(function (o) { return '<option value="' + o.value + '"' + (o.value === s.limit ? ' selected' : '') + '>' + o.label + '</option>'; }).join('') +
+          '</select></label>' +
+        '</div>' +
+        '<button type="button" class="primary big" id="btn-start"' + (count === 0 ? ' disabled' : '') + '>' +
+          (isExam ? '시험 시작' : '연습 시작') + ' — ' + count + '문항' + (isExam && count ? ' · ' + (count * DATA.exam.minutesPerQuestion) + '분' : '') +
+        '</button>' +
+        (count === 0 ? '<p class="hint warn">도메인을 하나 이상 선택하세요.</p>' : '') +
+      '</section>' +
+
+      quickHtml + historyHtml +
+
+      '<footer class="foot">' +
+        '<p>출처: <a href="' + esc(DATA.source.page_url) + '" target="_blank" rel="noopener">' + esc(DATA.source.page) + '</a> · ' +
+        '<a href="' + esc(DATA.source.book_url) + '" target="_blank" rel="noopener">위키독스 book/19518</a> · ' +
+        '<a href="' + esc(DATA.source.repo_url) + '" target="_blank" rel="noopener">GitHub 저장소</a></p>' +
+        '<p>진행 상황과 오답 노트는 이 브라우저에만 저장됩니다(localStorage). 시험 ' + DATA.exam.questions + '문항 ' + DATA.exam.minutes + '분 · 합격 ' + DATA.exam.passingScore + '/' + DATA.exam.maxScore + ' · ' + esc(DATA.exam.version) + '.</p>' +
+      '</footer>';
+
+    bindStart();
+    if (focusSel) {
+      var el = app.querySelector(focusSel);
+      if (el) el.focus();
+    }
+  }
+
+  function bindStart() {
+    $$('.mode-card', app).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        store.settings.mode = btn.dataset.mode === 'exam' ? 'exam' : 'practice';
+        persist();
+        renderStart('.mode-card[data-mode="' + store.settings.mode + '"]');
+      });
+    });
+    $$('.chip', app).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = Number(btn.dataset.domain);
+        var arr = store.settings.domains;
+        var i = arr.indexOf(id);
+        if (i >= 0) arr.splice(i, 1); else arr.push(id);
+        arr.sort(function (a, b) { return a - b; });
+        persist();
+        renderStart('.chip[data-domain="' + id + '"]');
+      });
+    });
+    var allBtn = $('#btn-toggle-all', app);
+    if (allBtn) allBtn.addEventListener('click', function () {
+      var allOn = DOMAIN_LIST.every(function (d) { return store.settings.domains.indexOf(d.id) >= 0; });
+      store.settings.domains = allOn ? [] : DOMAIN_LIST.map(function (d) { return d.id; });
+      persist();
+      renderStart('#btn-toggle-all');
+    });
+    var shuf = $('#opt-shuffle', app);
+    if (shuf) shuf.addEventListener('change', function (e) {
+      store.settings.shuffle = e.target.checked;
+      persist();
+      renderStart('#opt-shuffle');
+    });
+    var lim = $('#opt-limit', app);
+    if (lim) lim.addEventListener('change', function (e) {
+      store.settings.limit = Number(e.target.value) || 0;
+      persist();
+      renderStart('#opt-limit');
+    });
+    var startBtn = $('#btn-start', app);
+    if (startBtn) startBtn.addEventListener('click', startFromSettings);
+    var resumeBtn = $('#btn-resume', app);
+    if (resumeBtn) resumeBtn.addEventListener('click', resumeSession);
+    var discardBtn = $('#btn-discard', app);
+    if (discardBtn) discardBtn.addEventListener('click', function () {
+      if (window.confirm('진행 중인 퀴즈를 버릴까요?')) {
+        store.session = null;
+        persist();
+        renderStart();
+      }
+    });
+    var wrongBtn = $('#btn-wrong', app);
+    if (wrongBtn) wrongBtn.addEventListener('click', function () {
+      var ids = wrongIds();
+      if (ids.length) startQuiz({ mode: 'practice', ids: ids, shuffle: false, source: 'wrong' });
+    });
+    var clearBtn = $('#btn-clear-history', app);
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      if (window.confirm('최근 기록을 지울까요? (오답 노트는 그대로 남습니다)')) {
+        store.history = [];
+        persist();
+        renderStart();
+      }
+    });
+  }
+
+  // ---------- render: quiz ----------
+  function renderQuiz() {
+    var ses = session;
+    var qid = ses.ids[ses.index];
+    var q = BY_ID[qid];
+    var d = DOMAINS[q.domain];
+    var total = ses.ids.length;
+    var chosen = ses.answers[qid];
+    var answered = chosen !== undefined;
+    var isPractice = ses.mode === 'practice';
+    var revealed = isPractice && answered;
+    var isLast = ses.index === total - 1;
+    var answeredCount = ses.ids.filter(function (id) { return ses.answers[id] !== undefined; }).length;
+    var flagged = !!ses.flags[qid];
+    var modeName = ses.mode === 'exam' ? '시험 모드' : (ses.source === 'wrong' ? '오답 노트' : '연습 모드');
+
+    var optionsHtml = q.options.map(function (opt, i) {
+      var cls = 'option';
+      var mark = '';
+      if (revealed) {
+        if (i === q.answer) { cls += ' correct'; mark = '<span class="opt-mark" aria-label="정답">✓</span>'; }
+        else if (i === chosen) { cls += ' wrong'; mark = '<span class="opt-mark" aria-label="내 선택 · 오답">✕</span>'; }
+        else { cls += ' dim'; }
+      } else if (answered) {
+        cls += ' chosen';
+      }
+      return '<li><button type="button" class="' + cls + '" data-opt="' + i + '"' + (revealed ? ' disabled' : '') +
+        ' aria-pressed="' + (answered && chosen === i) + '">' +
+        '<span class="opt-letter">' + LETTERS[i] + '</span>' +
+        '<span class="opt-text">' + inlineMd(opt) + '</span>' + mark +
+        '</button></li>';
+    }).join('');
+
+    var feedbackHtml = '';
+    if (revealed) {
+      var ok = chosen === q.answer;
+      feedbackHtml = '<div class="feedback ' + (ok ? 'ok' : 'bad') + '" role="status">' +
+        '<p class="fb-title">' + (ok ? '정답입니다.' : '아쉽지만 오답입니다. 정답은 <strong>' + LETTERS[q.answer] + '</strong>.') + '</p>' +
+        '<p class="fb-expl"><span class="fb-label">해설</span>' +
+          (q.explanation ? ' ' + inlineMd(q.explanation) : ' 이 문제의 자세한 해설은 본문에서 확인하세요.') +
+        '</p>' +
+        '<p class="fb-review"><a href="' + esc(d.review_url) + '" target="_blank" rel="noopener">복습: ' + esc(d.chapters) + ' · ' + esc(d.name) + ' →</a></p>' +
+        '</div>';
+    }
+
+    var paletteHtml = '';
+    if (ses.mode === 'exam') {
+      paletteHtml = '<div class="palette-wrap">' +
+        '<div class="palette-head"><h2>문제 번호판</h2><span>응답 ' + answeredCount + ' / ' + total + '</span></div>' +
+        '<div class="palette">' +
+        ses.ids.map(function (id, idx) {
+          var a = ses.answers[id] !== undefined;
+          var f = !!ses.flags[id];
+          var cur = idx === ses.index;
+          return '<button type="button" class="pbtn' + (a ? ' answered' : '') + (f ? ' flagged' : '') + (cur ? ' current' : '') + '" data-jump="' + idx + '" aria-label="' + (idx + 1) + '번 문제' + (a ? ', 응답함' : ', 응답 안 함') + (f ? ', 검토 표시' : '') + '" aria-current="' + (cur ? 'true' : 'false') + '">' + (idx + 1) + '</button>';
+        }).join('') +
+        '</div>' +
+        '<button type="button" class="primary" id="btn-submit">답안 제출 — ' + answeredCount + ' / ' + total + ' 응답</button>' +
+        '</div>';
+    }
+
+    var nextLabel = isLast ? (isPractice ? '결과 보기' : '제출하고 결과 보기') : '다음 →';
+
+    app.innerHTML =
+      '<div class="quiz-card">' +
+        '<div class="quiz-top">' +
+          '<span class="badge' + (ses.mode === 'exam' ? ' exam' : '') + '">' + modeName + '</span>' +
+          '<span class="qcount">문제 <strong>' + (ses.index + 1) + '</strong> / ' + total + '</span>' +
+          '<span class="timer" id="timer"></span>' +
+        '</div>' +
+        '<div class="progress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + (ses.index + 1) + '"><div class="progress-bar" style="width:' + (((ses.index + 1) / total) * 100).toFixed(1) + '%"></div></div>' +
+        '<article class="q-card">' +
+          '<div class="q-meta">' +
+            '<span class="tag">D' + d.id + ' · ' + esc(d.short) + '</span>' +
+            '<span class="tag soft">시험 비중 ' + d.weight + '%</span>' +
+            (ses.mode === 'exam' ? '<button type="button" class="flag-btn' + (flagged ? ' on' : '') + '" id="btn-flag" aria-pressed="' + flagged + '" title="검토 표시 (F)">⚑ ' + (flagged ? '검토 표시됨' : '검토 표시') + '</button>' : '') +
+          '</div>' +
+          '<h2 class="q-topic">' + q.id + '. ' + inlineMd(q.topic) + '</h2>' +
+          '<p class="q-stem">' + inlineMd(q.stem) + '</p>' +
+          '<ol class="options">' + optionsHtml + '</ol>' +
+          feedbackHtml +
+        '</article>' +
+        '<nav class="quiz-nav" aria-label="문제 이동">' +
+          '<button type="button" class="ghost" id="btn-prev"' + (ses.index === 0 ? ' disabled' : '') + '>← 이전</button>' +
+          '<button type="button" class="text-btn" id="btn-quit">나가기</button>' +
+          '<button type="button" class="primary" id="btn-next">' + nextLabel + '</button>' +
+        '</nav>' +
+        '<p class="kbd-hint">키보드: <kbd>1</kbd>–<kbd>4</kbd> 선택 · <kbd>←</kbd> <kbd>→</kbd> 이동' + (ses.mode === 'exam' ? ' · <kbd>F</kbd> 검토 표시' : '') + '</p>' +
+      '</div>' +
+      paletteHtml;
+
+    bindQuiz();
+    tick();
+  }
+
+  function bindQuiz() {
+    $$('.option', app).forEach(function (btn) {
+      btn.addEventListener('click', function () { chooseOption(Number(btn.dataset.opt)); });
+    });
+    var prev = $('#btn-prev', app);
+    if (prev) prev.addEventListener('click', goPrev);
+    var next = $('#btn-next', app);
+    if (next) next.addEventListener('click', goNext);
+    var quit = $('#btn-quit', app);
+    if (quit) quit.addEventListener('click', function () {
+      if (window.confirm('퀴즈를 나갈까요?\n진행 상황은 저장되어 처음 화면의 "이어서 풀기"로 돌아올 수 있습니다.')) pauseSession();
+    });
+    var flag = $('#btn-flag', app);
+    if (flag) flag.addEventListener('click', toggleFlag);
+    $$('.pbtn', app).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        session.index = Number(btn.dataset.jump);
+        saveSession();
+        renderQuiz();
+      });
+    });
+    var submit = $('#btn-submit', app);
+    if (submit) submit.addEventListener('click', requestSubmit);
+  }
+
+  // ---------- render: result ----------
+  function renderResult() {
+    var r = result;
+    var g = gradeFor(r.percent);
+    var scaled = r.total ? Math.round((r.correct / r.total) * DATA.exam.maxScore) : 0;
+    var diff = scaled - DATA.exam.passingScore;
+    var modeLabel = r.mode === 'exam' ? '시험 모드' : (r.source === 'wrong' ? '오답 노트' : '연습 모드');
+    var passingNote = diff >= 0
+      ? '<span class="ok-text">합격선 +' + diff + '</span>'
+      : '<span class="bad-text">합격선 ' + diff + '</span>';
+
+    var domainsHtml = r.perDomain.map(function (pd) {
+      var info = DOMAINS[pd.id];
+      var p = pd.total ? Math.round((pd.correct / pd.total) * 100) : 0;
+      var barCls = p >= 76 ? '' : (p >= 60 ? 'mid' : 'low');
+      return '<li>' +
+        '<div class="dr-head"><span class="dr-name">D' + info.id + ' · ' + esc(info.name) + '</span><span class="dr-score">' + pd.correct + ' / ' + pd.total + ' · ' + p + '%</span></div>' +
+        '<div class="bar" role="img" aria-label="' + esc(info.name) + ' ' + p + '%"><span class="' + barCls + '" style="width:' + p + '%"></span></div>' +
+        '<p class="dr-note">시험 비중 ' + info.weight + '% · 복습 ' + esc(info.chapters) + ' · <a href="' + esc(info.review_url) + '" target="_blank" rel="noopener">' + esc(info.chapters) + ' 본문 열기 →</a></p>' +
+        '</li>';
+    }).join('');
+
+    var wrongHtml;
+    if (r.wrongItems.length === 0) {
+      wrongHtml = '<p class="all-correct">틀린 문제가 없습니다.</p>';
+    } else {
+      wrongHtml = r.wrongItems.map(function (item) {
+        var q = BY_ID[item.id];
+        var d = DOMAINS[q.domain];
+        var mine = item.chosen === null ? '미응답' : LETTERS[item.chosen];
+        var opts = q.options.map(function (opt, i) {
+          var cls = i === q.answer ? 'correct' : (i === item.chosen ? 'wrong' : '');
+          return '<li class="' + cls + '"><span class="wi-letter">' + LETTERS[i] + '</span><span>' + inlineMd(opt) + '</span></li>';
+        }).join('');
+        return '<details class="wrong-item">' +
+          '<summary><span class="wi-num">Q' + q.id + '</span> <span class="wi-topic">' + inlineMd(q.topic) + '</span>' +
+          '<span class="wi-score">내 답 ' + mine + ' · 정답 ' + LETTERS[q.answer] + '</span></summary>' +
+          '<div class="wi-body">' +
+            '<p class="wi-stem">' + inlineMd(q.stem) + '</p>' +
+            '<ol class="wi-opts">' + opts + '</ol>' +
+            '<p class="fb-expl"><span class="fb-label">해설</span>' + (q.explanation ? ' ' + inlineMd(q.explanation) : ' 이 문제의 자세한 해설은 본문에서 확인하세요.') + '</p>' +
+            '<p class="fb-review"><a href="' + esc(d.review_url) + '" target="_blank" rel="noopener">복습: ' + esc(d.chapters) + ' · ' + esc(d.name) + ' →</a></p>' +
+          '</div>' +
+        '</details>';
+      }).join('');
+    }
+
+    app.innerHTML =
+      '<section class="result-hero">' +
+        '<p class="eyebrow">' + modeLabel + ' 결과' + (r.timedOut ? ' · 시간 종료' : '') + '</p>' +
+        '<div class="score-ring" style="--p:' + r.percent + '"><div class="ring-text"><strong>' + r.percent + '%</strong><span>' + r.correct + ' / ' + r.total + '</span></div></div>' +
+        '<h1>' + esc(g.label) + ' <span class="grade-note">' + esc(g.note) + '</span></h1>' +
+        '<p class="scaled">1000점 환산 <strong>' + scaled + '점</strong> · 합격선 ' + DATA.exam.passingScore + '점 (' + passingNote + ') · 소요 ' + fmtDuration(r.elapsedMs) + '</p>' +
+        '<p class="note">1000점 환산은 모든 문항의 배점이 같다고 가정한 참고값입니다. 실제 시험은 ' + DATA.exam.questions + '문항 ' + DATA.exam.minutes + '분, 합격 ' + DATA.exam.passingScore + '/' + DATA.exam.maxScore + '(스케일 점수)입니다.</p>' +
+      '</section>' +
+
+      '<section class="panel">' +
+        '<h2>도메인별 정답률</h2>' +
+        '<ul class="domain-results">' + domainsHtml + '</ul>' +
+      '</section>' +
+
+      '<section class="panel">' +
+        '<div class="panel-head"><h2>틀린 문제</h2><span class="count-pill">' + r.wrongItems.length + '문항</span></div>' +
+        wrongHtml +
+      '</section>' +
+
+      '<div class="result-actions">' +
+        '<button type="button" class="primary" id="btn-retry-wrong"' + (r.wrongItems.length ? '' : ' disabled') + '>틀린 문제만 다시 풀기 — ' + r.wrongItems.length + '문항</button>' +
+        '<button type="button" id="btn-again">같은 범위로 다시 풀기</button>' +
+        '<button type="button" class="ghost" id="btn-home">처음으로</button>' +
+      '</div>';
+
+    var retryWrong = $('#btn-retry-wrong', app);
+    if (retryWrong) retryWrong.addEventListener('click', function () {
+      if (!result.wrongItems.length) return;
+      startQuiz({ mode: 'practice', ids: result.wrongItems.map(function (w) { return w.id; }), shuffle: false, source: 'wrong' });
+    });
+    var again = $('#btn-again', app);
+    if (again) again.addEventListener('click', function () {
+      startQuiz({ mode: result.mode, ids: result.ids, shuffle: result.mode === 'exam', source: 'custom' });
+    });
+    var home = $('#btn-home', app);
+    if (home) home.addEventListener('click', function () {
+      result = null;
+      view = 'start';
+      render();
+      window.scrollTo(0, 0);
+    });
+  }
+
+  // ---------- render dispatcher ----------
+  function render() {
+    if (view === 'quiz' && session) {
+      renderQuiz();
+      startTimer();
+    } else if (view === 'result' && result) {
+      stopTimer();
+      renderResult();
+    } else {
+      view = 'start';
+      stopTimer();
+      renderStart();
+    }
+    updateTopbar();
+  }
+
+  // ---------- keyboard ----------
+  document.addEventListener('keydown', function (e) {
+    if (view !== 'quiz' || !session) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    var k = e.key.toLowerCase();
+    if (k === '1' || k === '2' || k === '3' || k === '4') {
+      e.preventDefault();
+      chooseOption(Number(k) - 1);
+    } else if (k === 'a' || k === 'b' || k === 'c' || k === 'd') {
+      e.preventDefault();
+      chooseOption(LETTERS.indexOf(k.toUpperCase()));
+    } else if (k === 'arrowright') {
+      e.preventDefault();
+      goNext();
+    } else if (k === 'arrowleft') {
+      e.preventDefault();
+      goPrev();
+    } else if (k === 'f' && session.mode === 'exam') {
+      e.preventDefault();
+      toggleFlag();
+    }
+  });
+
+  // ---------- brand button ----------
+  document.getElementById('btn-brand').addEventListener('click', function () {
+    if (view === 'quiz' && session) {
+      if (window.confirm('퀴즈를 나갈까요?\n진행 상황은 저장되어 처음 화면의 "이어서 풀기"로 돌아올 수 있습니다.')) pauseSession();
+    } else if (view === 'result') {
+      result = null;
+      view = 'start';
+      render();
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  });
+
+  // ---------- boot ----------
+  (function boot() {
+    var ses = store.session;
+    if (ses && ses.mode === 'exam' && ses.deadline != null && ses.deadline <= Date.now()) {
+      ses.ids = ses.ids.map(Number).filter(function (id) { return !!BY_ID[id]; });
+      if (ses.ids.length) {
+        if (!ses.answers || typeof ses.answers !== 'object') ses.answers = {};
+        if (!ses.flags || typeof ses.flags !== 'object') ses.flags = {};
+        if (typeof ses.index !== 'number' || ses.index < 0 || ses.index >= ses.ids.length) ses.index = 0;
+        session = ses;
+        finishQuiz(true);
+        return;
+      }
+    }
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
